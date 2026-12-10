@@ -94,6 +94,8 @@ class MarketSnapshot:
     atm_pe_chg_oi: int
     net_chg_oi: int  # total_pe_chg_oi - total_ce_chg_oi
     atm_net_chg_oi: int  # atm_pe_chg_oi - atm_ce_chg_oi
+    oi_diff_breakout_threshold: int
+    oi_diff_breakout_status: str  # "BULLISH_DIFF_BREAK", "BEARISH_DIFF_BREAK", "INSIDE_RANGE"
     pcr_oi: float
     pcr_chg_oi: float
     max_ce_oi_strike: float
@@ -127,6 +129,8 @@ class MarketSnapshot:
             "atm_pe_chg_oi": self.atm_pe_chg_oi,
             "net_chg_oi": self.net_chg_oi,
             "atm_net_chg_oi": self.atm_net_chg_oi,
+            "oi_diff_breakout_threshold": self.oi_diff_breakout_threshold,
+            "oi_diff_breakout_status": self.oi_diff_breakout_status,
             "pcr_oi": round(self.pcr_oi, 3),
             "pcr_chg_oi": round(self.pcr_chg_oi, 3),
             "atm_strike": self.atm_strike,

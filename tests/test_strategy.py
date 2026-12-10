@@ -76,6 +76,7 @@ def test_post_1130_bullish_near_vwap_triggers_buy_ce_with_target_and_sl():
     )
     assert snap.signal_action == "BUY CE"
     assert snap.signal_strength == 5
+    assert snap.oi_diff_breakout_status == "BULLISH_DIFF_BREAK"
     assert snap.trade_setup is not None
     assert snap.trade_setup.option_type == "CE"
     assert snap.trade_setup.entry_price == 140.0

@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from src.config import SYMBOLS, StrategyConfig
-from src.fetchers import DhanFetcher, NSEFetcher, SimulatorFetcher
+from src.fetchers import NSEFetcher, SASFetcher, SimulatorFetcher
 from src.models import MarketSnapshot
 from src.profiles import SIMULATION_PROFILES, run_profile_simulation
 from src.storage import append_snapshot_to_history, export_web_dashboard_data, load_history_points
@@ -133,7 +133,7 @@ def fetch_and_evaluate(
         payload = st.session_state["sim_obj"].fetch(symbol)
     else:
         try:
-            fetcher = DhanFetcher() if feed_mode == "DhanHQ API" else NSEFetcher()
+            fetcher = SASFetcher() if feed_mode.startswith("SAS") else NSEFetcher()
             payload = fetcher.fetch(symbol)
         except Exception as exc:
             st.warning(f"Live feed ({feed_mode}) unavailable: {exc}. Falling back to Simulator.")
@@ -240,9 +240,9 @@ def render_flashing_kpis(snap: MarketSnapshot) -> None:
             pcr_cls,
         ),
         (
-            "ATM Net ΔOI (PE - CE)",
+            "OI Diff Breakout (PE - CE)",
             fmt_lakhs(snap.atm_net_chg_oi),
-            f"PE Δ: {fmt_lakhs(snap.atm_pe_chg_oi)} | CE Δ: {fmt_lakhs(snap.atm_ce_chg_oi)}",
+            f"<span class='{'bull-txt' if snap.oi_diff_breakout_status == 'BULLISH_DIFF_BREAK' else ('bear-txt' if snap.oi_diff_breakout_status == 'BEARISH_DIFF_BREAK' else 'warn-txt')}'>{snap.oi_diff_breakout_status}</span> | PE {fmt_lakhs(snap.atm_pe_chg_oi)} / CE {fmt_lakhs(snap.atm_ce_chg_oi)}",
             doi_cls,
         ),
         (
@@ -325,23 +325,46 @@ def render_change_in_oi_charts(snap: MarketSnapshot, history_points: List[Dict],
 
             st.altair_chart(oi_lines, use_container_width=True)
 
-            # Net Change in OI histogram (PE ΔOI - CE ΔOI)
-            net_bar = (
-                alt.Chart(hist_df)
-                .mark_bar()
-                .encode(
-                    x=alt.X("time_ist:N", title="Time (IST)"),
-                    y=alt.Y(f"{net_col}:Q", title="Net ΔOI (PE - CE)"),
-                    color=alt.condition(
-                        alt.datum[net_col] > 0,
-                        alt.value("#10b981"),
-                        alt.value("#ef4444"),
-                    ),
-                    tooltip=["time_ist", alt.Tooltip(f"{net_col}:Q", format=","), "pcr_chg_oi", "signal_action"],
-                )
-                .properties(height=150, title="Net Change in OI Difference (Green = Bullish PE Lead, Red = Bearish CE Lead)")
+            # Net Change in OI Difference Breakout chart (PE ΔOI - CE ΔOI)
+            thresh_val = snap.oi_diff_breakout_threshold
+            hist_df["diff_break"] = hist_df[net_col].abs() >= thresh_val
+            net_base = alt.Chart(hist_df).encode(
+                x=alt.X("time_ist:N", title="Time (IST)"),
+                y=alt.Y(f"{net_col}:Q", title="Diff (PE ΔOI - CE ΔOI)"),
+                tooltip=[
+                    "time_ist",
+                    alt.Tooltip(f"{net_col}:Q", format=","),
+                    "oi_diff_breakout_status",
+                    "pcr_chg_oi",
+                    "signal_action",
+                ],
             )
-            st.altair_chart(net_bar, use_container_width=True)
+            net_bars = net_base.mark_bar().encode(
+                color=alt.condition(
+                    alt.datum[net_col] > 0,
+                    alt.value("#10b981"),
+                    alt.value("#ef4444"),
+                )
+            )
+            net_line = net_base.mark_line(color="#e2e8f0", strokeWidth=2)
+            thresh_df = pd.DataFrame({"y": [thresh_val, -thresh_val, 0]})
+            thresh_rules = (
+                alt.Chart(thresh_df)
+                .mark_rule(color="#fbbf24", strokeDash=[4, 4], strokeWidth=1.5)
+                .encode(y="y:Q")
+            )
+            break_pts = (
+                alt.Chart(hist_df[hist_df["diff_break"]])
+                .mark_point(color="#fbbf24", size=90, filled=True)
+                .encode(x="time_ist:N", y=f"{net_col}:Q")
+            )
+            st.altair_chart(
+                (net_bars + net_line + thresh_rules + break_pts).properties(
+                    height=180,
+                    title=f"Put vs Call ΔOI Difference & Breakout (Threshold ±{fmt_lakhs(thresh_val)})",
+                ),
+                use_container_width=True,
+            )
         else:
             st.info("Waiting for intraday snapshots to build the Change in OI timeline...")
 
@@ -416,10 +439,10 @@ def main() -> None:
         st.header("Strategy & Feed Settings")
         symbol = st.selectbox("Index Symbol", list(SYMBOLS.keys()), index=0)
         feed_mode = st.selectbox(
-            "Data Source",
+            "Data Source (Indian Market)",
             [
                 "NSE Live (+Yahoo VWAP)",
-                "DhanHQ API",
+                "SAS Online (Alpha Trade)",
                 "Simulator (Bullish Crossover)",
                 "Simulator (Bearish Breakdown)",
                 "Simulator (OI Trap Whipsaw)",
@@ -448,6 +471,7 @@ def main() -> None:
         vwap_band = st.slider("Rule 3: Near-VWAP Band (%)", 0.05, 0.75, float(p_cfg.vwap_band_pct), 0.05)
         target_pts = st.slider("Rule 4: Profit Target (pts)", 30, 40, int(p_cfg.target_points), 1)
         sl_pts = st.slider("Rule 5: Strict Stop Loss (pts)", 25, 30, int(p_cfg.stop_loss_points), 1)
+        oi_diff_lakhs = st.slider("OI Diff Breakout Threshold (Lakhs)", 1.0, 25.0, 5.0, 0.5)
         lot_size = st.number_input(
             "Lot Size",
             min_value=1,
@@ -465,6 +489,7 @@ def main() -> None:
         vwap_band_pct=vwap_band,
         target_points=float(target_pts),
         stop_loss_points=float(sl_pts),
+        oi_diff_breakout_threshold=int(oi_diff_lakhs * 100_000),
         lot_size=int(lot_size),
     )
 

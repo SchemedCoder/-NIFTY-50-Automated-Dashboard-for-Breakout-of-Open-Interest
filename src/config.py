@@ -59,6 +59,7 @@ class StrategyConfig:
     bullish_chg_pcr_threshold: float = 1.15
     bearish_chg_pcr_threshold: float = 0.85
     atm_strike_window: int = 8  # ATM +/- N strikes for focused ΔOI analysis
+    oi_diff_breakout_threshold: int = 500_000  # Net (PE ΔOI - CE ΔOI) breakout threshold
 
     # Rule 3: Enter near VWAP
     vwap_band_pct: float = 0.25  # Within +/-0.25% of VWAP considered "near VWAP"

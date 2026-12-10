@@ -86,9 +86,9 @@ function renderKpis(snap) {
       cls: pcrCls,
     },
     {
-      label: "ATM Net ΔOI (PE - CE)",
+      label: "OI Diff Breakout (PE - CE)",
       val: `${snap.atm_net_chg_oi >= 0 ? "+" : ""}${fmtLakhs(snap.atm_net_chg_oi)}`,
-      sub: `PE Δ: ${fmtLakhs(snap.atm_pe_chg_oi)} | CE Δ: ${fmtLakhs(snap.atm_ce_chg_oi)}`,
+      sub: `<span class="${snap.oi_diff_breakout_status === "BULLISH_DIFF_BREAK" ? "bull-txt" : (snap.oi_diff_breakout_status === "BEARISH_DIFF_BREAK" ? "bear-txt" : "warn-txt")}">${snap.oi_diff_breakout_status || "INSIDE_RANGE"}</span> | PE ${fmtLakhs(snap.atm_pe_chg_oi)} / CE ${fmtLakhs(snap.atm_ce_chg_oi)}`,
       cls: doiCls,
     },
     {
@@ -127,7 +127,7 @@ function upsertChart(id, config) {
   charts[id] = new Chart(document.getElementById(id), config);
 }
 
-function renderIntradayCharts(historyPoints, scope) {
+function renderIntradayCharts(historyPoints, scope, diffThresh = 500000) {
   const labels = historyPoints.map((p) => p.time_ist);
   const peKey = scope === "atm" ? "atm_pe_chg_oi" : "total_pe_chg_oi";
   const ceKey = scope === "atm" ? "atm_ce_chg_oi" : "total_ce_chg_oi";
@@ -190,16 +190,37 @@ function renderIntradayCharts(historyPoints, scope) {
       labels,
       datasets: [
         {
-          label: "Net ΔOI (PE - CE)",
+          type: "bar",
+          label: "OI Difference (PE ΔOI - CE ΔOI)",
           data: netData,
-          backgroundColor: netData.map((v) => (v >= 0 ? "#10b981" : "#ef4444")),
+          backgroundColor: netData.map((v) =>
+            Math.abs(v) >= diffThresh ? (v >= 0 ? "#22c55e" : "#ef4444") : (v >= 0 ? "rgba(16,185,129,0.55)" : "rgba(239,68,68,0.55)")
+          ),
+        },
+        {
+          type: "line",
+          label: "Difference Curve",
+          data: netData,
+          borderColor: "#f8fafc",
+          borderWidth: 1.5,
+          pointRadius: netData.map((v) => (Math.abs(v) >= diffThresh ? 4 : 0)),
+          pointBackgroundColor: "#fbbf24",
+          tension: 0.2,
         },
       ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: "#e2e8f0" } } },
+      plugins: {
+        legend: { labels: { color: "#e2e8f0" } },
+        annotation: {
+          annotations: {
+            posBreak: { type: "line", yMin: diffThresh, yMax: diffThresh, borderColor: "#fbbf24", borderDash: [4, 4], borderWidth: 1.5 },
+            negBreak: { type: "line", yMin: -diffThresh, yMax: -diffThresh, borderColor: "#fbbf24", borderDash: [4, 4], borderWidth: 1.5 },
+          },
+        },
+      },
       scales: {
         x: { ticks: { color: "#94a3b8" }, grid: { display: false } },
         y: { ticks: { color: "#94a3b8", callback: (v) => fmtLakhs(v) }, grid: { color: "#1e293b" } },
@@ -368,7 +389,7 @@ async function loadDashboard() {
 
     renderBanner(snap);
     renderKpis(snap);
-    renderIntradayCharts(points, scope);
+    renderIntradayCharts(points, scope, snap.oi_diff_breakout_threshold || 500000);
     renderStrikeAndVwapCharts(snap, points);
     renderTables(snap);
     loadSimProfiles(symbol);
@@ -381,7 +402,13 @@ async function loadDashboard() {
 
 document.getElementById("symbolSelect").addEventListener("change", () => { countdown = POLL_SECONDS; loadDashboard(); });
 document.getElementById("scopeSelect").addEventListener("change", () => {
-  if (window.__lastPoints) renderIntradayCharts(window.__lastPoints, document.getElementById("scopeSelect").value);
+  if (window.__lastPoints) {
+    renderIntradayCharts(
+      window.__lastPoints,
+      document.getElementById("scopeSelect").value,
+      window.__lastSnap?.oi_diff_breakout_threshold || 500000
+    );
+  }
 });
 document.getElementById("refreshBtn").addEventListener("click", () => { countdown = POLL_SECONDS; loadDashboard(); });
 

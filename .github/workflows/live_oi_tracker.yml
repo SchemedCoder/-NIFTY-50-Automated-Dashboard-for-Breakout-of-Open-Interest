@@ -14,7 +14,7 @@ on:
         options:
           - auto
           - nse
-          - dhan
+          - sas
           - simulator
       scenario:
         description: "Simulator scenario (used if mode=simulator or fallback)"
@@ -55,6 +55,11 @@ jobs:
 
       - name: Run OI & 5-Rule Strategy Collector
         env:
+          SAS_ACCESS_TOKEN: ${{ secrets.SAS_ACCESS_TOKEN }}
+          SAS_USER_ID: ${{ secrets.SAS_USER_ID }}
+          SAS_PASSWORD: ${{ secrets.SAS_PASSWORD }}
+          SAS_TOTP_SECRET: ${{ secrets.SAS_TOTP_SECRET }}
+          SAS_API_BASE_URL: ${{ secrets.SAS_API_BASE_URL }}
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
         run: |

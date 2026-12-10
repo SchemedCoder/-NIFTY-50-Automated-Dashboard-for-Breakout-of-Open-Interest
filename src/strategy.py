@@ -151,6 +151,14 @@ def evaluate_snapshot(
     net_chg_oi = total_pe_chg_oi - total_ce_chg_oi
     atm_net_chg_oi = atm_pe_chg_oi - atm_ce_chg_oi
 
+    diff_thresh = max(1, int(cfg.oi_diff_breakout_threshold))
+    if atm_net_chg_oi >= diff_thresh:
+        oi_diff_breakout_status = "BULLISH_DIFF_BREAK"
+    elif atm_net_chg_oi <= -diff_thresh:
+        oi_diff_breakout_status = "BEARISH_DIFF_BREAK"
+    else:
+        oi_diff_breakout_status = "INSIDE_RANGE"
+
     pcr_oi = safe_ratio(total_pe_oi, total_ce_oi, fallback=1.0)
     pcr_chg_oi = safe_ratio(atm_pe_chg_oi, atm_ce_chg_oi, fallback=1.0)
 
@@ -341,6 +349,8 @@ def evaluate_snapshot(
         atm_pe_chg_oi=atm_pe_chg_oi,
         net_chg_oi=net_chg_oi,
         atm_net_chg_oi=atm_net_chg_oi,
+        oi_diff_breakout_threshold=diff_thresh,
+        oi_diff_breakout_status=oi_diff_breakout_status,
         pcr_oi=round(pcr_oi, 3),
         pcr_chg_oi=round(pcr_chg_oi, 3),
         max_ce_oi_strike=max_ce_oi_strike,

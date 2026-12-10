@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from src.config import SYMBOLS, StrategyConfig
-from src.fetchers import DhanFetcher, NSEFetcher, SimulatorFetcher
+from src.fetchers import DhanFetcher, NSEFetcher, SASFetcher, SimulatorFetcher
 from src.models import MarketSnapshot
 from src.profiles import SIMULATION_PROFILES, run_profile_simulation
 from src.strategy import evaluate_snapshot
@@ -20,15 +20,21 @@ from src.storage import (
 
 
 def resolve_fetcher(mode: str, scenario: str = "bullish_crossover"):
-    """Select fetcher by explicit mode or auto priority (Dhan -> NSE -> Simulator fallback)."""
+    """Select fetcher by explicit mode or auto priority (SAS -> Dhan -> NSE)."""
     mode = mode.lower()
     if mode == "simulator":
         return SimulatorFetcher(scenario=scenario)
+    if mode == "sas":
+        return SASFetcher()
     if mode == "dhan":
         return DhanFetcher()
     if mode == "nse":
         return NSEFetcher()
     if mode == "auto":
+        if os.getenv("SAS_ACCESS_TOKEN") or (
+            os.getenv("SAS_USER_ID") and os.getenv("SAS_PASSWORD") and os.getenv("SAS_TOTP_SECRET")
+        ):
+            return SASFetcher()
         if os.getenv("DHAN_CLIENT_ID") and os.getenv("DHAN_ACCESS_TOKEN"):
             return DhanFetcher()
         return NSEFetcher()
@@ -162,7 +168,7 @@ def export_all_sim_profiles(
 def main() -> None:
     parser = argparse.ArgumentParser(description="5-Rule Intraday OI Strategy Live Collector")
     parser.add_argument("--symbols", nargs="+", default=["NIFTY", "BANKNIFTY"])
-    parser.add_argument("--mode", choices=["auto", "nse", "dhan", "simulator"], default="auto")
+    parser.add_argument("--mode", choices=["auto", "nse", "sas", "dhan", "simulator"], default="auto")
     parser.add_argument(
         "--scenario",
         choices=["bullish_crossover", "bearish_breakdown", "oi_trap_whipsaw"],

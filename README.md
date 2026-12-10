@@ -49,11 +49,13 @@ python -m src.collector --symbols NIFTY BANKNIFTY --mode auto --loop --interval 
    - Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 3. **Enable Workflow Write Permissions**:
    - Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.
-4. **(Recommended for Live Cloud Data) Add DhanHQ Secrets**:
-   - NSE's public website frequently blocks cloud datacenter IPs (including GitHub Actions runners). For reliable live option-chain updates from GitHub Actions, add free DhanHQ Data API secrets in **Settings → Secrets and variables → Actions**:
-     - `DHAN_CLIENT_ID`
-     - `DHAN_ACCESS_TOKEN`
-   - When set, `src/collector.py --mode auto` automatically uses `DhanFetcher`.
+4. **(Recommended for Live Indian Market Cloud Data) Add SAS Online or NSE Config**:
+   - Supports **SAS Online (Alpha Trade / Stocko)** (`alpha.sasonline.in`) and **NSE India** (`nseindia.com`).
+   - Add your SAS Online credentials under **Settings → Secrets and variables → Actions**:
+     - `SAS_ACCESS_TOKEN` (Bearer token from Alpha Trade / Stocko OAuth2), **or**
+     - `SAS_USER_ID`, `SAS_PASSWORD`, `SAS_TOTP_SECRET` (if using `alphatrade` SDK)
+     - Optional: `SAS_API_BASE_URL` (defaults to `https://alpha.sasonline.in`)
+   - When set, `src/collector.py --mode auto` automatically uses `SASFetcher`; otherwise it queries `NSEFetcher` directly.
 5. **Run or Wait for Schedule**:
    - `.github/workflows/live_oi_tracker.yml` runs automatically every 5 minutes during NSE market hours (`09:15–15:30 IST`, Mon–Fri) and updates `docs/data/`.
    - `.github/workflows/deploy_pages.yml` automatically deploys the updated dashboard to `https://<your-username>.github.io/<repo-name>/`.

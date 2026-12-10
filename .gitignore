@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime state / logs (keep docs/data/ tracked for GitHub Pages!)
+data/local_cache/
+*.log
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Rule Intraday OI & VWAP Live Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>⚡ 5 Proven Rules — Live Change in Open Interest & Entry Terminal</h1>
+        <p>Post-11:30 AM Trend • PCR &amp; ΔOI Flow • Near-VWAP Entry • Target +30–40 pts / Strict SL -25–30 pts</p>
+      </div>
+      <div class="controls">
+        <select id="symbolSelect">
+          <option value="NIFTY">NIFTY</option>
+          <option value="BANKNIFTY">BANKNIFTY</option>
+        </select>
+        <select id="scopeSelect">
+          <option value="atm">ATM ±8 Strikes ΔOI</option>
+          <option value="total">Full Chain Total ΔOI</option>
+        </select>
+        <label><input type="checkbox" id="soundToggle" /> Sound Alert</label>
+        <button id="refreshBtn">↻ Refresh (<span id="countdown">15</span>s)</button>
+      </div>
+    </header>
+
+    <section id="signalBanner" class="signal-banner">
+      <div class="signal-header">
+        <div class="signal-title"><span class="live-dot"></span><span id="signalAction">Loading...</span></div>
+        <div class="signal-meta" id="signalMeta">--</div>
+      </div>
+      <div class="signal-summary" id="signalSummary">Fetching latest Change in OI &amp; VWAP snapshot...</div>
+      <div class="trade-setup" id="tradeSetup"></div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 Intraday Change in Open Interest (ΔOI) Over Time</div>
+          <div class="kpi-sub">Dashed Gold Line = 11:30 AM Rule Window</div>
+        </div>
+        <div class="chart-box"><canvas id="intradayOiChart"></canvas></div>
+        <div class="chart-box-sm"><canvas id="netOiDiffChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📊 Strike-Wise OI Distribution</div>
+          <div class="toggle-group">
+            <button id="btnStrikeChg" class="active">Change in OI (ΔOI)</button>
+            <button id="btnStrikeTotal">Total OI Walls</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="strikeOiChart"></canvas></div>
+        <div class="chart-box-sm"><canvas id="vwapChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="tables-grid">
+      <div class="card">
+        <div class="card-header"><div class="card-title">✅ 5 Proven Rules Live Checklist</div></div>
+        <table>
+          <thead>
+            <tr><th>Rule</th><th>Status</th><th>Details</th></tr>
+          </thead>
+          <tbody id="rulesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">📋 ATM Option Chain (Centered on ATM Strike)</div></div>
+        <table>
+          <thead>
+            <tr>
+              <th>CE OI</th><th>CE ΔOI</th><th>CE LTP</th>
+              <th>Strike</th>
+              <th>PE LTP</th><th>PE ΔOI</th><th>PE OI</th>
+            </tr>
+          </thead>
+          <tbody id="chainBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 14px;">
+      <div class="card-header">
+        <div class="card-title">🧪 Simulation Profile &amp; Paper-Trading P&amp;L</div>
+        <select id="profileSelect" style="background:#131d35;color:#e2e8f0;border:1px solid #1e293b;border-radius:6px;padding:4px 10px;font-size:12.5px;"></select>
+      </div>
+      <div id="simProfileSummary" class="kpi-grid" style="margin-bottom: 10px;"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Contract</th><th>Entry Time</th><th>Entry ₹</th>
+            <th>Exit Time</th><th>Exit ₹</th><th>Status</th><th>P&amp;L Pts</th><th>P&amp;L ₹</th>
+          </tr>
+        </thead>
+        <tbody id="simTradesBody"></tbody>
+      </table>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

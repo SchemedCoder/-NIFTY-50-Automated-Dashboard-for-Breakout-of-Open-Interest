@@ -1,0 +1,71 @@
+# 5 Proven Rules — Real-Time Intraday Options & Change in OI Dashboard
+
+An automated **Intraday Options Trading Dashboard & GitHub Actions Workflow** implementing the **5 Proven Rules for Profitable Intraday Options Trading** (Post-11:30 AM Trend Filter, PCR & Change in OI Flow, Near-VWAP Entry, +30–40 pts Target, and Strict -25–30 pts Stop Loss).
+
+Run it **locally in real time** (5–15 second auto-refresh with flashing parameter alerts) OR **in the cloud via GitHub Actions + GitHub Pages**.
+
+---
+
+## Strategy Rules Implemented (`src/strategy.py`)
+
+| Rule | Logic | Dashboard Signal |
+| :--- | :--- | :--- |
+| **1. Post-11:30 AM Trend Confirmation** | Filters out morning opening volatility (`09:15–11:30 IST`). | Vertical gold line on the Intraday Change in OI graph + `ACTIVE_TRADING_WINDOW` status. |
+| **2. PCR & Change in OI (ΔOI) Sentiment** | Tracks Overall PCR, ATM ΔOI PCR (`PE ΔOI / CE ΔOI`), Net ΔOI (`PE ΔOI - CE ΔOI`), 4-quadrant buildup, and OI Traps. | Flashing green/red KPI cards + live **Change in OI Over Time** & **Strike-Wise ΔOI** charts. |
+| **3. Near-VWAP Entry Zone** | Computes intraday VWAP from 5-min bars and checks Spot proximity (`±0.25%` default) aligned with OI bias. | Spot vs VWAP chart + `IN ZONE` / `EXTENDED` badge. |
+| **4. Defined Profit Target** | `+30` to `+40` points per lot (default `+35` pts) on ATM CE/PE option premium. | Exact Target ₹ price & ₹ reward per lot on the flashing entry banner. |
+| **5. Strict Stop Loss** | `-25` to `-30` points per lot (default `-25` pts) on ATM CE/PE option premium. | Exact Stop Loss ₹ price, max ₹ risk per lot & Risk:Reward ratio. |
+
+---
+
+## 1. Run Locally in Real Time (Recommended for Sub-Minute Live Trading)
+
+### Prerequisites
+- Python 3.11+
+- Install dependencies:
+  ```bash
+  pip install -r requirements.txt
+  ```
+
+### Launch the Live Flashing Streamlit Dashboard
+```bash
+streamlit run app.py
+```
+- Uses **NSE Live Option Chain + Yahoo Finance Intraday VWAP** by default (with automatic Simulator fallback when markets are closed or NSE blocks requests).
+- Auto-refreshes every **5–60 seconds** (configurable in the sidebar).
+- Includes **Simulator (Bullish Crossover / Bearish Breakdown)** modes so you can watch the Change in Open Interest curve evolve tick-by-tick anytime.
+
+### Optional: Run Headless Local Collector Loop
+```bash
+python -m src.collector --symbols NIFTY BANKNIFTY --mode auto --loop --interval 15
+```
+
+---
+
+## 2. Run as a GitHub Workflow + Live GitHub Pages Dashboard
+
+1. **Push this repository to GitHub** (`main` branch).
+2. **Enable GitHub Pages**:
+   - Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. **Enable Workflow Write Permissions**:
+   - Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.
+4. **(Recommended for Live Cloud Data) Add DhanHQ Secrets**:
+   - NSE's public website frequently blocks cloud datacenter IPs (including GitHub Actions runners). For reliable live option-chain updates from GitHub Actions, add free DhanHQ Data API secrets in **Settings → Secrets and variables → Actions**:
+     - `DHAN_CLIENT_ID`
+     - `DHAN_ACCESS_TOKEN`
+   - When set, `src/collector.py --mode auto` automatically uses `DhanFetcher`.
+5. **Run or Wait for Schedule**:
+   - `.github/workflows/live_oi_tracker.yml` runs automatically every 5 minutes during NSE market hours (`09:15–15:30 IST`, Mon–Fri) and updates `docs/data/`.
+   - `.github/workflows/deploy_pages.yml` automatically deploys the updated dashboard to `https://<your-username>.github.io/<repo-name>/`.
+   - You can also trigger **Live Intraday OI & Strategy Tracker** manually via **Actions → Run workflow** (including `seed_demo: true` to populate a sample intraday curve).
+
+---
+
+## Project Structure
+
+- `app.py` — Local real-time Streamlit dashboard with flashing KPI cards & Altair Change in OI charts.
+- `src/strategy.py` — 5 Proven Rules evaluator, Max Pain, 4-quadrant buildup, and OI Trap detector.
+- `src/fetchers/` — `NSEFetcher`, `DhanFetcher`, and `SimulatorFetcher`.
+- `src/collector.py` — CLI collector for GitHub Actions & continuous local loops.
+- `docs/` — Static real-time HTML/Chart.js dashboard deployed by GitHub Pages.
+- `tests/` — Unit and integration test suite (`pytest`).

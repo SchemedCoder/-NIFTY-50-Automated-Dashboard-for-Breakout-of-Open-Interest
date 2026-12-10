@@ -1,0 +1,4118 @@
+{
+  "profiles": [
+    {
+      "profile_id": "balanced_5rule",
+      "profile_name": "Balanced 5-Rule (Sanjay Kathuria Standard)",
+      "description": "Post-11:30 AM IST filter ON, PCR >= 1.15 / <= 0.85, VWAP \u00b10.25%, Target +35 pts / SL -25 pts.",
+      "symbol": "NIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 100000.0,
+      "ending_capital_inr": 102625.0,
+      "net_pnl_inr": 2625.0,
+      "net_pnl_points": 35.0,
+      "return_pct": 2.62,
+      "total_trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "NIFTY",
+          "option_symbol": "NIFTY 24250 CE",
+          "option_type": "CE",
+          "strike": 24250.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 192.0,
+          "stop_loss_price": 132.0,
+          "lots": 1,
+          "lot_size": 75,
+          "exit_time": "12:20",
+          "exit_price": 192.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 2625.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 101477.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 100216.75,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 101236.75,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 101952.25,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 102497.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    },
+    {
+      "profile_id": "scalper_30_25",
+      "profile_name": "Fast Scalper (30 Target / 25 SL)",
+      "description": "Tighter 30-pt profit booking with 25-pt strict SL and slightly wider VWAP pullback band (\u00b10.35%).",
+      "symbol": "NIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 100000.0,
+      "ending_capital_inr": 104500.0,
+      "net_pnl_inr": 4500.0,
+      "net_pnl_points": 60.0,
+      "return_pct": 4.5,
+      "total_trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "NIFTY",
+          "option_symbol": "NIFTY 24250 CE",
+          "option_type": "CE",
+          "strike": 24250.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 187.0,
+          "stop_loss_price": 132.0,
+          "lots": 1,
+          "lot_size": 75,
+          "exit_time": "12:15",
+          "exit_price": 187.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 30.0,
+          "pnl_inr": 2250.0
+        },
+        {
+          "trade_id": 2,
+          "symbol": "NIFTY",
+          "option_symbol": "NIFTY 24300 CE",
+          "option_type": "CE",
+          "strike": 24300.0,
+          "entry_time": "12:15",
+          "entry_price": 175.71,
+          "target_price": 205.71,
+          "stop_loss_price": 150.71,
+          "lots": 1,
+          "lot_size": 75,
+          "exit_time": "13:25",
+          "exit_price": 205.71,
+          "status": "TARGET_HIT",
+          "pnl_points": 30.0,
+          "pnl_inr": 2250.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 101477.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 100216.75,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 101236.75,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 101952.25,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 102250.0,
+          "realized_pnl_inr": 2250.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 102700.75,
+          "realized_pnl_inr": 2250.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 100435.0,
+          "realized_pnl_inr": 2250.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 100789.75,
+          "realized_pnl_inr": 2250.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 101136.25,
+          "realized_pnl_inr": 2250.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 101503.75,
+          "realized_pnl_inr": 2250.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 101916.25,
+          "realized_pnl_inr": 2250.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 102392.5,
+          "realized_pnl_inr": 2250.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 102939.25,
+          "realized_pnl_inr": 2250.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 103552.75,
+          "realized_pnl_inr": 2250.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 102213.25,
+          "realized_pnl_inr": 2250.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 102911.5,
+          "realized_pnl_inr": 2250.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 103613.5,
+          "realized_pnl_inr": 2250.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 104290.75,
+          "realized_pnl_inr": 2250.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 104500.0,
+          "realized_pnl_inr": 4500.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    },
+    {
+      "profile_id": "high_conviction_40_30",
+      "profile_name": "High-Conviction Runner (40 Target / 30 SL)",
+      "description": "Stricter PCR >= 1.25 / <= 0.80 confirmation, tight VWAP \u00b10.20% entry, Target +40 pts / SL -30 pts.",
+      "symbol": "NIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 150000.0,
+      "ending_capital_inr": 156000.0,
+      "net_pnl_inr": 6000.0,
+      "net_pnl_points": 40.0,
+      "return_pct": 4.0,
+      "total_trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "NIFTY",
+          "option_symbol": "NIFTY 24250 CE",
+          "option_type": "CE",
+          "strike": 24250.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 197.0,
+          "stop_loss_price": 127.0,
+          "lots": 2,
+          "lot_size": 75,
+          "exit_time": "12:50",
+          "exit_price": 197.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 40.0,
+          "pnl_inr": 6000.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 152955.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 150433.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 152473.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 153904.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 154995.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 155896.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 152661.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 153370.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 154065.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 155625.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 156000.0,
+          "realized_pnl_inr": 6000.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    },
+    {
+      "profile_id": "sandbox_all_day",
+      "profile_name": "All-Day Sandbox (11:30 Filter OFF)",
+      "description": "Observation & stress-test profile with pre-11:30 AM override enabled to test morning whipsaws.",
+      "symbol": "NIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 100000.0,
+      "ending_capital_inr": 102625.0,
+      "net_pnl_inr": 2625.0,
+      "net_pnl_points": 35.0,
+      "return_pct": 2.62,
+      "total_trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "NIFTY",
+          "option_symbol": "NIFTY 24250 CE",
+          "option_type": "CE",
+          "strike": 24250.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 192.0,
+          "stop_loss_price": 132.0,
+          "lots": 1,
+          "lot_size": 75,
+          "exit_time": "12:20",
+          "exit_price": 192.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 2625.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 101477.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 100216.75,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 101236.75,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 101952.25,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 102497.5,
+          "realized_pnl_inr": 0.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 102625.0,
+          "realized_pnl_inr": 2625.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    },
+    {
+      "profile_id": "balanced_5rule",
+      "profile_name": "Balanced 5-Rule (Sanjay Kathuria Standard)",
+      "description": "Post-11:30 AM IST filter ON, PCR >= 1.15 / <= 0.85, VWAP \u00b10.25%, Target +35 pts / SL -25 pts.",
+      "symbol": "BANKNIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 100000.0,
+      "ending_capital_inr": 103150.0,
+      "net_pnl_inr": 3150.0,
+      "net_pnl_points": 105.0,
+      "return_pct": 3.15,
+      "total_trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52100 CE",
+          "option_type": "CE",
+          "strike": 52100.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 192.0,
+          "stop_loss_price": 132.0,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "11:55",
+          "exit_price": 192.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 1050.0
+        },
+        {
+          "trade_id": 2,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52100 CE",
+          "option_type": "CE",
+          "strike": 52100.0,
+          "entry_time": "11:55",
+          "entry_price": 196.41,
+          "target_price": 231.41,
+          "stop_loss_price": 171.41,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "12:10",
+          "exit_price": 231.41,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 1050.0
+        },
+        {
+          "trade_id": 3,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52200 CE",
+          "option_type": "CE",
+          "strike": 52200.0,
+          "entry_time": "12:10",
+          "entry_price": 179.88,
+          "target_price": 214.88,
+          "stop_loss_price": 154.88,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "12:45",
+          "exit_price": 214.88,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 1050.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 101050.0,
+          "realized_pnl_inr": 1050.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 101103.4,
+          "realized_pnl_inr": 1050.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 101919.1,
+          "realized_pnl_inr": 1050.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 102100.0,
+          "realized_pnl_inr": 2100.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 102536.5,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 102896.8,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 102146.2,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 102430.0,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 102707.5,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 103001.5,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    },
+    {
+      "profile_id": "scalper_30_25",
+      "profile_name": "Fast Scalper (30 Target / 25 SL)",
+      "description": "Tighter 30-pt profit booking with 25-pt strict SL and slightly wider VWAP pullback band (\u00b10.35%).",
+      "symbol": "BANKNIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 100000.0,
+      "ending_capital_inr": 103600.0,
+      "net_pnl_inr": 3600.0,
+      "net_pnl_points": 120.0,
+      "return_pct": 3.6,
+      "total_trades": 4,
+      "wins": 4,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52100 CE",
+          "option_type": "CE",
+          "strike": 52100.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 187.0,
+          "stop_loss_price": 132.0,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "11:55",
+          "exit_price": 187.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 30.0,
+          "pnl_inr": 900.0
+        },
+        {
+          "trade_id": 2,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52100 CE",
+          "option_type": "CE",
+          "strike": 52100.0,
+          "entry_time": "11:55",
+          "entry_price": 196.41,
+          "target_price": 226.41,
+          "stop_loss_price": 171.41,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "12:10",
+          "exit_price": 226.41,
+          "status": "TARGET_HIT",
+          "pnl_points": 30.0,
+          "pnl_inr": 900.0
+        },
+        {
+          "trade_id": 3,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52200 CE",
+          "option_type": "CE",
+          "strike": 52200.0,
+          "entry_time": "12:10",
+          "entry_price": 179.88,
+          "target_price": 209.88,
+          "stop_loss_price": 154.88,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "12:40",
+          "exit_price": 209.88,
+          "status": "TARGET_HIT",
+          "pnl_points": 30.0,
+          "pnl_inr": 900.0
+        },
+        {
+          "trade_id": 4,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52300 CE",
+          "option_type": "CE",
+          "strike": 52300.0,
+          "entry_time": "12:40",
+          "entry_price": 157.0,
+          "target_price": 187.0,
+          "stop_loss_price": 132.0,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "13:00",
+          "exit_price": 187.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 30.0,
+          "pnl_inr": 900.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 100900.0,
+          "realized_pnl_inr": 900.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 100953.4,
+          "realized_pnl_inr": 900.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 101769.1,
+          "realized_pnl_inr": 900.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 101800.0,
+          "realized_pnl_inr": 1800.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 102236.5,
+          "realized_pnl_inr": 1800.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 102596.8,
+          "realized_pnl_inr": 1800.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 101846.2,
+          "realized_pnl_inr": 1800.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 102130.0,
+          "realized_pnl_inr": 1800.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 102407.5,
+          "realized_pnl_inr": 1800.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 102700.0,
+          "realized_pnl_inr": 2700.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 102700.0,
+          "realized_pnl_inr": 2700.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 103061.2,
+          "realized_pnl_inr": 2700.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 103498.3,
+          "realized_pnl_inr": 2700.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 103600.0,
+          "realized_pnl_inr": 3600.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    },
+    {
+      "profile_id": "high_conviction_40_30",
+      "profile_name": "High-Conviction Runner (40 Target / 30 SL)",
+      "description": "Stricter PCR >= 1.25 / <= 0.80 confirmation, tight VWAP \u00b10.20% entry, Target +40 pts / SL -30 pts.",
+      "symbol": "BANKNIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 150000.0,
+      "ending_capital_inr": 154800.0,
+      "net_pnl_inr": 4800.0,
+      "net_pnl_points": 80.0,
+      "return_pct": 3.2,
+      "total_trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52100 CE",
+          "option_type": "CE",
+          "strike": 52100.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 197.0,
+          "stop_loss_price": 127.0,
+          "lots": 2,
+          "lot_size": 30,
+          "exit_time": "12:00",
+          "exit_price": 197.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 40.0,
+          "pnl_inr": 2400.0
+        },
+        {
+          "trade_id": 2,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52200 CE",
+          "option_type": "CE",
+          "strike": 52200.0,
+          "entry_time": "12:00",
+          "entry_price": 157.0,
+          "target_price": 197.0,
+          "stop_loss_price": 127.0,
+          "lots": 2,
+          "lot_size": 30,
+          "exit_time": "12:20",
+          "exit_price": 197.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 40.0,
+          "pnl_inr": 2400.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 150000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 152364.6,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 152400.0,
+          "realized_pnl_inr": 2400.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 152627.4,
+          "realized_pnl_inr": 2400.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 153772.8,
+          "realized_pnl_inr": 2400.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 154645.8,
+          "realized_pnl_inr": 2400.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 154800.0,
+          "realized_pnl_inr": 4800.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    },
+    {
+      "profile_id": "sandbox_all_day",
+      "profile_name": "All-Day Sandbox (11:30 Filter OFF)",
+      "description": "Observation & stress-test profile with pre-11:30 AM override enabled to test morning whipsaws.",
+      "symbol": "BANKNIFTY",
+      "scenario": "bullish_crossover",
+      "starting_capital_inr": 100000.0,
+      "ending_capital_inr": 103150.0,
+      "net_pnl_inr": 3150.0,
+      "net_pnl_points": 105.0,
+      "return_pct": 3.15,
+      "total_trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "trades": [
+        {
+          "trade_id": 1,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52100 CE",
+          "option_type": "CE",
+          "strike": 52100.0,
+          "entry_time": "11:50",
+          "entry_price": 157.0,
+          "target_price": 192.0,
+          "stop_loss_price": 132.0,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "11:55",
+          "exit_price": 192.0,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 1050.0
+        },
+        {
+          "trade_id": 2,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52100 CE",
+          "option_type": "CE",
+          "strike": 52100.0,
+          "entry_time": "11:55",
+          "entry_price": 196.41,
+          "target_price": 231.41,
+          "stop_loss_price": 171.41,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "12:10",
+          "exit_price": 231.41,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 1050.0
+        },
+        {
+          "trade_id": 3,
+          "symbol": "BANKNIFTY",
+          "option_symbol": "BANKNIFTY 52200 CE",
+          "option_type": "CE",
+          "strike": 52200.0,
+          "entry_time": "12:10",
+          "entry_price": 179.88,
+          "target_price": 214.88,
+          "stop_loss_price": 154.88,
+          "lots": 1,
+          "lot_size": 30,
+          "exit_time": "12:45",
+          "exit_price": 214.88,
+          "status": "TARGET_HIT",
+          "pnl_points": 35.0,
+          "pnl_inr": 1050.0
+        }
+      ],
+      "equity_curve": [
+        {
+          "time_ist": "09:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "09:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "10:55",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:00",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:05",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:10",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:15",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:20",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:25",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:30",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:35",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:40",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:45",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "WAIT"
+        },
+        {
+          "time_ist": "11:50",
+          "equity_inr": 100000.0,
+          "realized_pnl_inr": 0.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "11:55",
+          "equity_inr": 101050.0,
+          "realized_pnl_inr": 1050.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:00",
+          "equity_inr": 101103.4,
+          "realized_pnl_inr": 1050.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:05",
+          "equity_inr": 101919.1,
+          "realized_pnl_inr": 1050.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:10",
+          "equity_inr": 102100.0,
+          "realized_pnl_inr": 2100.0,
+          "signal": "BUY CE"
+        },
+        {
+          "time_ist": "12:15",
+          "equity_inr": 102536.5,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:20",
+          "equity_inr": 102896.8,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:25",
+          "equity_inr": 102146.2,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:30",
+          "equity_inr": 102430.0,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:35",
+          "equity_inr": 102707.5,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:40",
+          "equity_inr": 103001.5,
+          "realized_pnl_inr": 2100.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:45",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:50",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "12:55",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:00",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:05",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:10",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:15",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:20",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:25",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:30",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:35",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:40",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:45",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:50",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "13:55",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:00",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:05",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:10",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:15",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:20",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:25",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:30",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:35",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:40",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:45",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:50",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "14:55",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:00",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:05",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:10",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:15",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:20",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:25",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        },
+        {
+          "time_ist": "15:30",
+          "equity_inr": 103150.0,
+          "realized_pnl_inr": 3150.0,
+          "signal": "WATCH CE"
+        }
+      ]
+    }
+  ]
+}

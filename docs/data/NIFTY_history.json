@@ -1,9 +1,9 @@
 {
   "symbol": "NIFTY",
-  "date_ist": "2026-12-10",
+  "date_ist": "2026-12-12",
   "points": [
     {
-      "timestamp_ist": "2026-12-10T09:15:00+05:30",
+      "timestamp_ist": "2026-12-12T09:15:00+05:30",
       "time_ist": "09:15",
       "spot_price": 24237.5,
       "vwap": 24237.5,
@@ -27,7 +27,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T09:20:00+05:30",
+      "timestamp_ist": "2026-12-12T09:20:00+05:30",
       "time_ist": "09:20",
       "spot_price": 24264.73,
       "vwap": 24251.03,
@@ -51,7 +51,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T09:25:00+05:30",
+      "timestamp_ist": "2026-12-12T09:25:00+05:30",
       "time_ist": "09:25",
       "spot_price": 24280.86,
       "vwap": 24260.69,
@@ -75,7 +75,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T09:30:00+05:30",
+      "timestamp_ist": "2026-12-12T09:30:00+05:30",
       "time_ist": "09:30",
       "spot_price": 24279.3,
       "vwap": 24265.04,
@@ -99,7 +99,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T09:35:00+05:30",
+      "timestamp_ist": "2026-12-12T09:35:00+05:30",
       "time_ist": "09:35",
       "spot_price": 24260.7,
       "vwap": 24264.27,
@@ -123,7 +123,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T09:40:00+05:30",
+      "timestamp_ist": "2026-12-12T09:40:00+05:30",
       "time_ist": "09:40",
       "spot_price": 24232.63,
       "vwap": 24259.91,
@@ -147,7 +147,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T09:45:00+05:30",
+      "timestamp_ist": "2026-12-12T09:45:00+05:30",
       "time_ist": "09:45",
       "spot_price": 24206.55,
       "vwap": 24253.11,
@@ -171,7 +171,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T09:50:00+05:30",
+      "timestamp_ist": "2026-12-12T09:50:00+05:30",
       "time_ist": "09:50",
       "spot_price": 24193.09,
       "vwap": 24245.76,
@@ -195,7 +195,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T09:55:00+05:30",
+      "timestamp_ist": "2026-12-12T09:55:00+05:30",
       "time_ist": "09:55",
       "spot_price": 24197.74,
       "vwap": 24240.19,
@@ -219,7 +219,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:00:00+05:30",
+      "timestamp_ist": "2026-12-12T10:00:00+05:30",
       "time_ist": "10:00",
       "spot_price": 24218.61,
       "vwap": 24237.84,
@@ -243,7 +243,7 @@
       "buildup_regime": "Put Support Absorption"
     },
     {
-      "timestamp_ist": "2026-12-10T10:05:00+05:30",
+      "timestamp_ist": "2026-12-12T10:05:00+05:30",
       "time_ist": "10:05",
       "spot_price": 24247.18,
       "vwap": 24238.78,
@@ -267,7 +267,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:10:00+05:30",
+      "timestamp_ist": "2026-12-12T10:10:00+05:30",
       "time_ist": "10:10",
       "spot_price": 24271.8,
       "vwap": 24241.78,
@@ -291,7 +291,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:15:00+05:30",
+      "timestamp_ist": "2026-12-12T10:15:00+05:30",
       "time_ist": "10:15",
       "spot_price": 24282.43,
       "vwap": 24245.09,
@@ -315,7 +315,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:20:00+05:30",
+      "timestamp_ist": "2026-12-12T10:20:00+05:30",
       "time_ist": "10:20",
       "spot_price": 24274.74,
       "vwap": 24247.23,
@@ -339,7 +339,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:25:00+05:30",
+      "timestamp_ist": "2026-12-12T10:25:00+05:30",
       "time_ist": "10:25",
       "spot_price": 24251.86,
       "vwap": 24247.52,
@@ -363,7 +363,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T10:30:00+05:30",
+      "timestamp_ist": "2026-12-12T10:30:00+05:30",
       "time_ist": "10:30",
       "spot_price": 24223.12,
       "vwap": 24246.2,
@@ -387,7 +387,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:35:00+05:30",
+      "timestamp_ist": "2026-12-12T10:35:00+05:30",
       "time_ist": "10:35",
       "spot_price": 24200.25,
       "vwap": 24243.93,
@@ -411,7 +411,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:40:00+05:30",
+      "timestamp_ist": "2026-12-12T10:40:00+05:30",
       "time_ist": "10:40",
       "spot_price": 24192.57,
       "vwap": 24241.28,
@@ -435,7 +435,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:45:00+05:30",
+      "timestamp_ist": "2026-12-12T10:45:00+05:30",
       "time_ist": "10:45",
       "spot_price": 24203.21,
       "vwap": 24239.26,
@@ -459,7 +459,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:50:00+05:30",
+      "timestamp_ist": "2026-12-12T10:50:00+05:30",
       "time_ist": "10:50",
       "spot_price": 24227.84,
       "vwap": 24238.66,
@@ -483,7 +483,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T10:55:00+05:30",
+      "timestamp_ist": "2026-12-12T10:55:00+05:30",
       "time_ist": "10:55",
       "spot_price": 24256.41,
       "vwap": 24239.58,
@@ -507,7 +507,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T11:00:00+05:30",
+      "timestamp_ist": "2026-12-12T11:00:00+05:30",
       "time_ist": "11:00",
       "spot_price": 24277.26,
       "vwap": 24241.47,
@@ -531,7 +531,7 @@
       "buildup_regime": "Call Writing Cap"
     },
     {
-      "timestamp_ist": "2026-12-10T11:05:00+05:30",
+      "timestamp_ist": "2026-12-12T11:05:00+05:30",
       "time_ist": "11:05",
       "spot_price": 24281.9,
       "vwap": 24243.38,
@@ -555,7 +555,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:10:00+05:30",
+      "timestamp_ist": "2026-12-12T11:10:00+05:30",
       "time_ist": "11:10",
       "spot_price": 24268.43,
       "vwap": 24244.47,
@@ -579,7 +579,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:15:00+05:30",
+      "timestamp_ist": "2026-12-12T11:15:00+05:30",
       "time_ist": "11:15",
       "spot_price": 24242.35,
       "vwap": 24244.39,
@@ -603,7 +603,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:20:00+05:30",
+      "timestamp_ist": "2026-12-12T11:20:00+05:30",
       "time_ist": "11:20",
       "spot_price": 24214.29,
       "vwap": 24243.34,
@@ -627,7 +627,7 @@
       "buildup_regime": "Put Support Absorption"
     },
     {
-      "timestamp_ist": "2026-12-10T11:25:00+05:30",
+      "timestamp_ist": "2026-12-12T11:25:00+05:30",
       "time_ist": "11:25",
       "spot_price": 24195.69,
       "vwap": 24241.88,
@@ -651,7 +651,7 @@
       "buildup_regime": "Short Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:30:00+05:30",
+      "timestamp_ist": "2026-12-12T11:30:00+05:30",
       "time_ist": "11:30",
       "spot_price": 24236.86,
       "vwap": 24241.66,
@@ -675,7 +675,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:35:00+05:30",
+      "timestamp_ist": "2026-12-12T11:35:00+05:30",
       "time_ist": "11:35",
       "spot_price": 24234.44,
       "vwap": 24241.32,
@@ -699,7 +699,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:40:00+05:30",
+      "timestamp_ist": "2026-12-12T11:40:00+05:30",
       "time_ist": "11:40",
       "spot_price": 24231.55,
       "vwap": 24240.85,
@@ -723,7 +723,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:45:00+05:30",
+      "timestamp_ist": "2026-12-12T11:45:00+05:30",
       "time_ist": "11:45",
       "spot_price": 24235.28,
       "vwap": 24240.58,
@@ -747,7 +747,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:50:00+05:30",
+      "timestamp_ist": "2026-12-12T11:50:00+05:30",
       "time_ist": "11:50",
       "spot_price": 24249.5,
       "vwap": 24241.0,
@@ -771,7 +771,7 @@
       "buildup_regime": "Long Buildup"
     },
     {
-      "timestamp_ist": "2026-12-10T11:55:00+05:30",
+      "timestamp_ist": "2026-12-12T11:55:00+05:30",
       "time_ist": "11:55",
       "spot_price": 24269.7,
       "vwap": 24242.28,

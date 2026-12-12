@@ -3,7 +3,7 @@
 from datetime import datetime
 import pytz
 
-from src.config import StrategyConfig
+from src.config import StrategyConfig, load_strategy_config
 from src.models import OptionStrikeData
 from src.strategy import (
     classify_buildup_regime,
@@ -162,3 +162,65 @@ def test_atm_and_max_pain_and_buildup_helpers():
         OptionStrikeData(strike=24300.0, ce_oi=2_500_000, pe_oi=500_000),
     ]
     assert compute_max_pain(strikes) == 24250.0
+
+
+def test_load_strategy_config_presets_and_require_oi_diff_breakout():
+    cfg = load_strategy_config("oi_diff_breakout_scalp")
+    assert cfg.require_oi_diff_breakout is True
+    assert cfg.oi_diff_breakout_threshold == 500_000
+    assert cfg.target_points == 30.0
+
+    # When net ATM ΔOI is below threshold (+200k < 500k), breakout-gated strategy downgrades BUY CE to WATCH CE
+    ts = IST.localize(datetime(2026, 12, 10, 12, 0))
+    small_diff_strikes = [
+        OptionStrikeData(
+            strike=24250.0,
+            ce_oi=1_000_000,
+            ce_chg_oi=100_000,
+            pe_oi=1_500_000,
+            pe_chg_oi=300_000,
+            ce_ltp=140.0,
+            pe_ltp=130.0,
+        )
+    ]
+    snap = evaluate_snapshot(
+        symbol="NIFTY",
+        timestamp_dt=ts,
+        source="test",
+        expiry_date="10-Dec-2026",
+        spot_price=24255.0,
+        prev_close=24200.0,
+        vwap=24250.0,
+        vwap_source="test",
+        strikes=small_diff_strikes,
+        cfg=cfg,
+    )
+    assert snap.oi_diff_breakout_status == "INSIDE_RANGE"
+    assert snap.signal_action == "WAIT"
+
+    # Once PE ΔOI - CE ΔOI breaks +5.0L (+600k >= 500k), BUY CE fires immediately
+    breakout_strikes = [
+        OptionStrikeData(
+            strike=24250.0,
+            ce_oi=1_000_000,
+            ce_chg_oi=100_000,
+            pe_oi=1_500_000,
+            pe_chg_oi=700_000,
+            ce_ltp=140.0,
+            pe_ltp=130.0,
+        )
+    ]
+    snap_break = evaluate_snapshot(
+        symbol="NIFTY",
+        timestamp_dt=ts,
+        source="test",
+        expiry_date="10-Dec-2026",
+        spot_price=24255.0,
+        prev_close=24200.0,
+        vwap=24250.0,
+        vwap_source="test",
+        strikes=breakout_strikes,
+        cfg=cfg,
+    )
+    assert snap_break.oi_diff_breakout_status == "BULLISH_DIFF_BREAK"
+    assert snap_break.signal_action == "BUY CE"

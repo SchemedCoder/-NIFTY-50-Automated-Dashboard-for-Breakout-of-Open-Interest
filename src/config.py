@@ -1,7 +1,9 @@
-"""Strategy configuration and symbol definitions."""
+"""Strategy configuration, JSON preset loader, and Indian index symbol definitions."""
 
 from dataclasses import dataclass, field
-from typing import Dict, List
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Optional
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,7 @@ class StrategyConfig:
     bearish_chg_pcr_threshold: float = 0.85
     atm_strike_window: int = 8  # ATM +/- N strikes for focused ΔOI analysis
     oi_diff_breakout_threshold: int = 500_000  # Net (PE ΔOI - CE ΔOI) breakout threshold
+    require_oi_diff_breakout: bool = False  # Require |PE ΔOI - CE ΔOI| >= threshold for BUY signal
 
     # Rule 3: Enter near VWAP
     vwap_band_pct: float = 0.25  # Within +/-0.25% of VWAP considered "near VWAP"
@@ -72,4 +75,44 @@ class StrategyConfig:
     # Market hours (IST)
     market_open_hhmm: str = "09:15"
     market_close_hhmm: str = "15:30"
-    tracked_symbols: List[str] = field(default_factory=lambda: ["NIFTY", "BANKNIFTY"])
+    tracked_symbols: List[str] = field(default_factory=lambda: ["NIFTY"])
+
+
+def load_strategy_params_file(params_path: Path = Path("strategy_params.json")) -> Dict[str, Any]:
+    """Load root strategy_params.json if present."""
+    if not params_path.exists():
+        return {}
+    return json.loads(params_path.read_text(encoding="utf-8"))
+
+
+def load_strategy_config(
+    strategy_name: Optional[str] = None,
+    params_path: Path = Path("strategy_params.json"),
+) -> StrategyConfig:
+    """Build a StrategyConfig from strategy_params.json for the selected strategy preset."""
+    raw = load_strategy_params_file(params_path)
+    if not raw:
+        return StrategyConfig()
+
+    chosen_name = strategy_name or raw.get("active_strategy") or "sanjay_kathuria_5rule"
+    strategies = raw.get("strategies") or {}
+    preset = strategies.get(chosen_name) or next(iter(strategies.values()), {})
+    tracked = raw.get("tracked_symbols") or ["NIFTY"]
+
+    return StrategyConfig(
+        entry_start_hhmm=str(preset.get("entry_start_hhmm", "11:30")),
+        entry_cutoff_hhmm=str(preset.get("entry_cutoff_hhmm", "15:10")),
+        enforce_time_filter=bool(preset.get("enforce_time_filter", True)),
+        bullish_pcr_threshold=float(preset.get("bullish_pcr_threshold", 1.15)),
+        bearish_pcr_threshold=float(preset.get("bearish_pcr_threshold", 0.85)),
+        bullish_chg_pcr_threshold=float(preset.get("bullish_chg_pcr_threshold", 1.15)),
+        bearish_chg_pcr_threshold=float(preset.get("bearish_chg_pcr_threshold", 0.85)),
+        atm_strike_window=int(preset.get("atm_strike_window", 8)),
+        oi_diff_breakout_threshold=int(preset.get("oi_diff_breakout_threshold", 500_000)),
+        require_oi_diff_breakout=bool(preset.get("require_oi_diff_breakout", False)),
+        vwap_band_pct=float(preset.get("vwap_band_pct", 0.25)),
+        target_points=float(preset.get("target_points", 35.0)),
+        stop_loss_points=float(preset.get("stop_loss_points", 25.0)),
+        lot_size=int(preset.get("lot_size", 75)),
+        tracked_symbols=list(tracked),
+    )

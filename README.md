@@ -1,8 +1,23 @@
-# 5 Proven Rules — Real-Time Intraday Options & Change in OI Dashboard
+# NIFTY-50 — Real-Time Change in OI & Strategy Dashboard
 
-An automated **Intraday Options Trading Dashboard & GitHub Actions Workflow** implementing the **5 Proven Rules for Profitable Intraday Options Trading** (Post-11:30 AM Trend Filter, PCR & Change in OI Flow, Near-VWAP Entry, +30–40 pts Target, and Strict -25–30 pts Stop Loss).
+An automated **NIFTY 50 Intraday Options Trading Dashboard & GitHub Actions Workflow** built for **NSE India** and **SAS Online (`alpha.sasonline.in` / Stocko)**.
+
+Tracks **Put vs. Call Change in Open Interest ($\Delta$OI) Accumulation**, flashes when the **Difference (`PE ΔOI - CE ΔOI`) breaks out**, and evaluates all parameters from [strategy_params.json](strategy_params.json).
 
 Run it **locally in real time** (5–15 second auto-refresh with flashing parameter alerts) OR **in the cloud via GitHub Actions + GitHub Pages**.
+
+---
+
+## Strategy Presets & Parameters (`strategy_params.json`)
+
+Edit `strategy_params.json` or select a preset in the Streamlit sidebar / GitHub Actions workflow inputs (`strategy`):
+
+| Preset Key | Focus | Key Parameters |
+| :--- | :--- | :--- |
+| `sanjay_kathuria_5rule` | **Default 5 Proven Rules** | Post-11:30 AM, PCR ≥ 1.15 / ≤ 0.85, VWAP ±0.25%, Target +35, SL -25 |
+| `oi_diff_breakout_scalp` | **OI Difference Breakout** | Requires `|PE ΔOI - CE ΔOI| ≥ 5.0L` breakout near VWAP, Target +30, SL -25 |
+| `high_conviction_trend` | **High-Conviction Institutional Trend** | PCR ≥ 1.25 / ≤ 0.80 + `±10.0L` OI Diff breakout, Target +40, SL -30 |
+| `morning_open_drive` | **All-Day / Opening Momentum** | 11:30 AM filter OFF (`09:30–15:10 IST`), VWAP ±0.20%, Target +30, SL -25 |
 
 ---
 
@@ -42,10 +57,14 @@ python -m src.collector --symbols NIFTY BANKNIFTY --mode auto --loop --interval 
 
 ---
 
-## 2. Run as a GitHub Workflow + Live GitHub Pages Dashboard
+## 2. One-Command GitHub Push (`NIFTY-50`) & Workflow Setup
 
-1. **Push this repository to GitHub** (`main` branch).
-2. **Enable GitHub Pages**:
+1. Create an empty repository named **`NIFTY-50`** under your GitHub account (or export a `GITHUB_TOKEN` with `repo` scope so the script creates it automatically).
+2. Run from the repo root:
+   ```powershell
+   .\scripts\push_to_github.ps1 -GitHubUser SchemedCoder -RepoName NIFTY-50
+   ```
+3. **Enable GitHub Pages**:
    - Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 3. **Enable Workflow Write Permissions**:
    - Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.

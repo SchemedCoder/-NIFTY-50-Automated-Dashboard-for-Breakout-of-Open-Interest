@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 from typing import List, Optional
 
-from src.config import SYMBOLS, StrategyConfig
+from src.config import SYMBOLS, StrategyConfig, load_strategy_config
 from src.fetchers import DhanFetcher, NSEFetcher, SASFetcher, SimulatorFetcher
 from src.models import MarketSnapshot
 from src.profiles import SIMULATION_PROFILES, run_profile_simulation
@@ -51,7 +51,7 @@ def collect_once(
     cfg: Optional[StrategyConfig] = None,
 ) -> List[MarketSnapshot]:
     """Fetch, evaluate, persist history, and export dashboard JSON for given symbols."""
-    cfg = cfg or StrategyConfig()
+    cfg = cfg or load_strategy_config()
     fetcher = resolve_fetcher(mode, scenario=scenario)
     snapshots: List[MarketSnapshot] = []
 
@@ -66,10 +66,12 @@ def collect_once(
             bullish_chg_pcr_threshold=cfg.bullish_chg_pcr_threshold,
             bearish_chg_pcr_threshold=cfg.bearish_chg_pcr_threshold,
             atm_strike_window=cfg.atm_strike_window,
+            oi_diff_breakout_threshold=cfg.oi_diff_breakout_threshold,
+            require_oi_diff_breakout=cfg.require_oi_diff_breakout,
             vwap_band_pct=cfg.vwap_band_pct,
             target_points=cfg.target_points,
             stop_loss_points=cfg.stop_loss_points,
-            lot_size=SYMBOLS.get(sym, SYMBOLS["NIFTY"]).default_lot_size,
+            lot_size=cfg.lot_size if sym == "NIFTY" else SYMBOLS.get(sym, SYMBOLS["NIFTY"]).default_lot_size,
         )
         try:
             payload = fetcher.fetch(sym)
@@ -166,8 +168,9 @@ def export_all_sim_profiles(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="5-Rule Intraday OI Strategy Live Collector")
-    parser.add_argument("--symbols", nargs="+", default=["NIFTY", "BANKNIFTY"])
+    parser = argparse.ArgumentParser(description="NIFTY 50 Intraday OI Strategy Live Collector")
+    parser.add_argument("--symbols", nargs="+", default=["NIFTY"])
+    parser.add_argument("--strategy", default=None, help="Strategy preset name from strategy_params.json")
     parser.add_argument("--mode", choices=["auto", "nse", "sas", "dhan", "simulator"], default="auto")
     parser.add_argument(
         "--scenario",
@@ -185,6 +188,7 @@ def main() -> None:
 
     web_dir = Path(args.export_web)
     hist_dir = Path(args.history_dir)
+    active_cfg = load_strategy_config(strategy_name=args.strategy)
 
     if args.simulate_profile:
         reps = export_all_sim_profiles(args.symbols, scenario=args.scenario, web_data_dir=web_dir)
@@ -206,6 +210,7 @@ def main() -> None:
                 scenario=args.scenario,
                 history_dir=hist_dir,
                 web_data_dir=web_dir,
+                cfg=active_cfg,
             )
             time.sleep(max(3, args.interval))
     else:
@@ -216,6 +221,7 @@ def main() -> None:
             scenario=args.scenario,
             history_dir=hist_dir,
             web_data_dir=web_dir,
+            cfg=active_cfg,
         )
 
 

@@ -184,6 +184,10 @@ def evaluate_snapshot(
     bullish_oi_flow = atm_net_chg_oi > 0 and pcr_chg_oi >= 1.05
     bearish_oi_flow = atm_net_chg_oi < 0 and pcr_chg_oi <= 0.95
 
+    if cfg.require_oi_diff_breakout:
+        bullish_oi_flow = bullish_oi_flow and (oi_diff_breakout_status == "BULLISH_DIFF_BREAK")
+        bearish_oi_flow = bearish_oi_flow and (oi_diff_breakout_status == "BEARISH_DIFF_BREAK")
+
     if bullish_pcr and bullish_oi_flow:
         sentiment_bias = "BULLISH"
         sentiment_passed = True

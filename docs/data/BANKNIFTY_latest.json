@@ -1,10 +1,10 @@
 {
   "symbol": "BANKNIFTY",
-  "timestamp_ist": "2026-12-10T11:55:00+05:30",
-  "date_ist": "2026-12-10",
+  "timestamp_ist": "2026-12-12T11:55:00+05:30",
+  "date_ist": "2026-12-12",
   "time_ist": "11:55",
   "source": "simulator",
-  "expiry_date": "10-Dec-2026",
+  "expiry_date": "17-Dec-2026",
   "spot_price": 52139.41,
   "prev_close": 52060.0,
   "spot_change": 79.41,

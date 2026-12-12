@@ -6,7 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.config import SYMBOLS, StrategyConfig
+from src.config import SYMBOLS, StrategyConfig, load_strategy_config, load_strategy_params_file
 from src.fetchers import NSEFetcher, SASFetcher, SimulatorFetcher
 from src.models import MarketSnapshot
 from src.profiles import SIMULATION_PROFILES, run_profile_simulation
@@ -14,7 +14,7 @@ from src.storage import append_snapshot_to_history, export_web_dashboard_data, l
 from src.strategy import evaluate_snapshot
 
 st.set_page_config(
-    page_title="5-Rule Intraday OI & VWAP Live Terminal",
+    page_title="NIFTY 50 — Live Intraday OI & Strategy Terminal",
     page_icon="📈",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -433,11 +433,24 @@ def render_change_in_oi_charts(snap: MarketSnapshot, history_points: List[Dict],
 
 
 def main() -> None:
-    st.title("⚡ 5 Proven Rules — Live Intraday OI & Entry Dashboard")
+    st.title("⚡ NIFTY 50 — Live Change in OI & 5-Rule Strategy Terminal")
+
+    params_file = load_strategy_params_file()
+    strategy_presets = params_file.get("strategies") or {}
+    strategy_keys = list(strategy_presets.keys()) or ["sanjay_kathuria_5rule"]
 
     with st.sidebar:
         st.header("Strategy & Feed Settings")
         symbol = st.selectbox("Index Symbol", list(SYMBOLS.keys()), index=0)
+        selected_strategy = st.selectbox(
+            "Strategy Preset (strategy_params.json)",
+            strategy_keys,
+            format_func=lambda k: strategy_presets.get(k, {}).get("label", k),
+            index=0,
+        )
+        if selected_strategy in strategy_presets:
+            st.caption(strategy_presets[selected_strategy].get("description", ""))
+
         feed_mode = st.selectbox(
             "Data Source (Indian Market)",
             [
@@ -451,27 +464,36 @@ def main() -> None:
         )
         profile_keys = list(SIMULATION_PROFILES.keys())
         selected_profile_id = st.selectbox(
-            "Simulation Profile Preset",
+            "Simulation Backtest Profile",
             profile_keys,
             format_func=lambda k: SIMULATION_PROFILES[k].name,
             index=0,
         )
         active_profile = SIMULATION_PROFILES[selected_profile_id]
-        st.caption(active_profile.description)
 
         auto_refresh = st.checkbox("Auto-Refresh Live Feed", value=True)
         refresh_sec = st.slider("Refresh Interval (sec)", 5, 60, 15)
 
         st.divider()
-        st.subheader("5 Proven Rules Parameters")
-        p_cfg = active_profile.strategy_config
+        st.subheader("Live Strategy Parameters")
+        p_cfg = load_strategy_config(strategy_name=selected_strategy)
         enforce_1130 = st.checkbox("Rule 1: Enforce Post-11:30 AM Filter", value=p_cfg.enforce_time_filter)
         bull_pcr = st.number_input("Rule 2: Bullish PCR >=", value=float(p_cfg.bullish_pcr_threshold), step=0.05)
         bear_pcr = st.number_input("Rule 2: Bearish PCR <=", value=float(p_cfg.bearish_pcr_threshold), step=0.05)
         vwap_band = st.slider("Rule 3: Near-VWAP Band (%)", 0.05, 0.75, float(p_cfg.vwap_band_pct), 0.05)
         target_pts = st.slider("Rule 4: Profit Target (pts)", 30, 40, int(p_cfg.target_points), 1)
         sl_pts = st.slider("Rule 5: Strict Stop Loss (pts)", 25, 30, int(p_cfg.stop_loss_points), 1)
-        oi_diff_lakhs = st.slider("OI Diff Breakout Threshold (Lakhs)", 1.0, 25.0, 5.0, 0.5)
+        oi_diff_lakhs = st.slider(
+            "OI Diff Breakout Threshold (Lakhs)",
+            1.0,
+            25.0,
+            float(p_cfg.oi_diff_breakout_threshold) / 100_000.0,
+            0.5,
+        )
+        require_diff_break = st.checkbox(
+            "Require OI Diff Breakout for BUY Signal",
+            value=p_cfg.require_oi_diff_breakout,
+        )
         lot_size = st.number_input(
             "Lot Size",
             min_value=1,
@@ -490,6 +512,7 @@ def main() -> None:
         target_points=float(target_pts),
         stop_loss_points=float(sl_pts),
         oi_diff_breakout_threshold=int(oi_diff_lakhs * 100_000),
+        require_oi_diff_breakout=require_diff_break,
         lot_size=int(lot_size),
     )
 

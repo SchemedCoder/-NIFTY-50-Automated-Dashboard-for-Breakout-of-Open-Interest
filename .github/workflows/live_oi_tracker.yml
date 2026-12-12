@@ -1,4 +1,4 @@
-name: Live Intraday OI & Strategy Tracker
+name: NIFTY 50 Live Intraday OI & Strategy Tracker
 
 on:
   schedule:
@@ -6,6 +6,16 @@ on:
     - cron: "*/5 3-10 * * 1-5"
   workflow_dispatch:
     inputs:
+      strategy:
+        description: "Strategy preset (from strategy_params.json)"
+        required: true
+        default: "sanjay_kathuria_5rule"
+        type: choice
+        options:
+          - sanjay_kathuria_5rule
+          - oi_diff_breakout_scalp
+          - high_conviction_trend
+          - morning_open_drive
       mode:
         description: "Data feed mode"
         required: true
@@ -24,6 +34,7 @@ on:
         options:
           - bullish_crossover
           - bearish_breakdown
+          - oi_trap_whipsaw
       seed_demo:
         description: "Seed full demo intraday OI curve instead of single tick"
         required: false
@@ -53,7 +64,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run OI & 5-Rule Strategy Collector
+      - name: Run NIFTY 50 OI & Strategy Collector
         env:
           SAS_ACCESS_TOKEN: ${{ secrets.SAS_ACCESS_TOKEN }}
           SAS_USER_ID: ${{ secrets.SAS_USER_ID }}
@@ -64,9 +75,9 @@ jobs:
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
         run: |
           if [ "${{ github.event.inputs.seed_demo }}" = "true" ]; then
-            python -m src.collector --seed-demo --symbols NIFTY BANKNIFTY --scenario "${{ github.event.inputs.scenario || 'bullish_crossover' }}"
+            python -m src.collector --seed-demo --symbols NIFTY --scenario "${{ github.event.inputs.scenario || 'bullish_crossover' }}"
           else
-            python -m src.collector --symbols NIFTY BANKNIFTY --mode "${{ github.event.inputs.mode || 'auto' }}" --scenario "${{ github.event.inputs.scenario || 'bullish_crossover' }}"
+            python -m src.collector --symbols NIFTY --strategy "${{ github.event.inputs.strategy || 'sanjay_kathuria_5rule' }}" --mode "${{ github.event.inputs.mode || 'auto' }}" --scenario "${{ github.event.inputs.scenario || 'bullish_crossover' }}"
           fi
 
       - name: Commit updated live dashboard data

@@ -100,6 +100,29 @@ def detect_oi_trap(
     return None
 
 
+def classify_smc_breakout(
+    atm_ce_chg_oi: int,
+    atm_pe_chg_oi: int,
+    atm_net_chg_oi: int,
+    pcr_chg_oi: float,
+    diff_thresh: int,
+    smc_ratio: float,
+) -> str:
+    """Classify SMC Nitin Murarka two-sided PE-CE Change in OI breakout regime."""
+    if atm_net_chg_oi >= diff_thresh:
+        if atm_pe_chg_oi > 0 and atm_ce_chg_oi < 0:
+            return "CE_SHORT_COVERING_BREAKOUT"
+        if pcr_chg_oi >= smc_ratio:
+            return "PE_WRITING_BREAKOUT"
+    if atm_net_chg_oi <= -diff_thresh:
+        if atm_ce_chg_oi > 0 and atm_pe_chg_oi < 0:
+            return "PE_UNWINDING_BREAKDOWN"
+        inv_ratio = 1.0 / max(smc_ratio, 1.0)
+        if pcr_chg_oi <= inv_ratio:
+            return "CE_WRITING_BREAKDOWN"
+    return "RANGE_BOUND"
+
+
 def _filter_atm_window(
     strikes: List[OptionStrikeData],
     atm_strike: float,
@@ -161,6 +184,14 @@ def evaluate_snapshot(
 
     pcr_oi = safe_ratio(total_pe_oi, total_ce_oi, fallback=1.0)
     pcr_chg_oi = safe_ratio(atm_pe_chg_oi, atm_ce_chg_oi, fallback=1.0)
+    smc_breakout_type = classify_smc_breakout(
+        atm_ce_chg_oi=atm_ce_chg_oi,
+        atm_pe_chg_oi=atm_pe_chg_oi,
+        atm_net_chg_oi=atm_net_chg_oi,
+        pcr_chg_oi=pcr_chg_oi,
+        diff_thresh=diff_thresh,
+        smc_ratio=cfg.smc_imbalance_ratio,
+    )
 
     max_ce_oi_strike = max(sorted_strikes, key=lambda s: s.ce_oi, default=atm_row).strike
     max_pe_oi_strike = max(sorted_strikes, key=lambda s: s.pe_oi, default=atm_row).strike
@@ -185,28 +216,44 @@ def evaluate_snapshot(
     bearish_oi_flow = atm_net_chg_oi < 0 and pcr_chg_oi <= 0.95
 
     if cfg.require_oi_diff_breakout:
-        bullish_oi_flow = bullish_oi_flow and (oi_diff_breakout_status == "BULLISH_DIFF_BREAK")
-        bearish_oi_flow = bearish_oi_flow and (oi_diff_breakout_status == "BEARISH_DIFF_BREAK")
+        bullish_oi_flow = (
+            oi_diff_breakout_status == "BULLISH_DIFF_BREAK"
+            and smc_breakout_type in ("CE_SHORT_COVERING_BREAKOUT", "PE_WRITING_BREAKOUT")
+        )
+        bearish_oi_flow = (
+            oi_diff_breakout_status == "BEARISH_DIFF_BREAK"
+            and smc_breakout_type in ("PE_UNWINDING_BREAKDOWN", "CE_WRITING_BREAKDOWN")
+        )
 
     if bullish_pcr and bullish_oi_flow:
         sentiment_bias = "BULLISH"
         sentiment_passed = True
-        sentiment_detail = f"PCR {pcr_oi:.2f} | ΔOI PCR {pcr_chg_oi:.2f} | Put writers leading (+{atm_net_chg_oi:,})"
+        sentiment_detail = (
+            f"{smc_breakout_type} | PCR {pcr_oi:.2f} | ΔOI PCR {pcr_chg_oi:.2f} | "
+            f"PE-CE Diff +{atm_net_chg_oi:,}"
+        )
     elif bearish_pcr and bearish_oi_flow:
         sentiment_bias = "BEARISH"
         sentiment_passed = True
-        sentiment_detail = f"PCR {pcr_oi:.2f} | ΔOI PCR {pcr_chg_oi:.2f} | Call writers leading ({atm_net_chg_oi:,})"
+        sentiment_detail = (
+            f"{smc_breakout_type} | PCR {pcr_oi:.2f} | ΔOI PCR {pcr_chg_oi:.2f} | "
+            f"PE-CE Diff {atm_net_chg_oi:,}"
+        )
     else:
         sentiment_bias = "NEUTRAL"
         sentiment_passed = False
-        sentiment_detail = f"Mixed/Range-bound (PCR {pcr_oi:.2f}, ΔOI PCR {pcr_chg_oi:.2f})"
+        sentiment_detail = (
+            f"{smc_breakout_type} (PCR {pcr_oi:.2f}, ΔOI PCR {pcr_chg_oi:.2f}, "
+            f"Diff {atm_net_chg_oi:+,})"
+        )
 
-    # Rule 3: Enter near VWAP in the direction of sentiment
+    # Rule 3: VWAP confirmation (strict pullback band vs SMC directional side of VWAP)
     near_vwap = abs(vwap_diff_pct) <= cfg.vwap_band_pct
+    vwap_gate = near_vwap if cfg.require_near_vwap_band else True
     if sentiment_bias == "BULLISH":
-        vwap_aligned = near_vwap and vwap_diff_pct >= -0.05
+        vwap_aligned = vwap_gate and vwap_diff_pct >= -0.05
     elif sentiment_bias == "BEARISH":
-        vwap_aligned = near_vwap and vwap_diff_pct <= 0.05
+        vwap_aligned = vwap_gate and vwap_diff_pct <= 0.05
     else:
         vwap_aligned = near_vwap
 
@@ -355,6 +402,7 @@ def evaluate_snapshot(
         atm_net_chg_oi=atm_net_chg_oi,
         oi_diff_breakout_threshold=diff_thresh,
         oi_diff_breakout_status=oi_diff_breakout_status,
+        smc_breakout_type=smc_breakout_type,
         pcr_oi=round(pcr_oi, 3),
         pcr_chg_oi=round(pcr_chg_oi, 3),
         max_ce_oi_strike=max_ce_oi_strike,

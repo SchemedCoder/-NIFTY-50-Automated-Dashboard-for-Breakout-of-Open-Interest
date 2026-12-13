@@ -67,7 +67,9 @@ def collect_once(
             bearish_chg_pcr_threshold=cfg.bearish_chg_pcr_threshold,
             atm_strike_window=cfg.atm_strike_window,
             oi_diff_breakout_threshold=cfg.oi_diff_breakout_threshold,
+            smc_imbalance_ratio=cfg.smc_imbalance_ratio,
             require_oi_diff_breakout=cfg.require_oi_diff_breakout,
+            require_near_vwap_band=cfg.require_near_vwap_band,
             vwap_band_pct=cfg.vwap_band_pct,
             target_points=cfg.target_points,
             stop_loss_points=cfg.stop_loss_points,
@@ -120,9 +122,27 @@ def seed_demo_session(
     """Populate a realistic intraday Change-in-OI curve (09:15 to ~11:55 IST) for instant preview."""
     latest_snapshots: List[MarketSnapshot] = []
     sim = SimulatorFetcher(scenario=scenario)
+    base_cfg = load_strategy_config()
     for sym in symbols:
         sym = sym.upper()
-        sym_cfg = StrategyConfig(lot_size=SYMBOLS.get(sym, SYMBOLS["NIFTY"]).default_lot_size)
+        sym_cfg = StrategyConfig(
+            entry_start_hhmm=base_cfg.entry_start_hhmm,
+            entry_cutoff_hhmm=base_cfg.entry_cutoff_hhmm,
+            enforce_time_filter=base_cfg.enforce_time_filter,
+            bullish_pcr_threshold=base_cfg.bullish_pcr_threshold,
+            bearish_pcr_threshold=base_cfg.bearish_pcr_threshold,
+            bullish_chg_pcr_threshold=base_cfg.bullish_chg_pcr_threshold,
+            bearish_chg_pcr_threshold=base_cfg.bearish_chg_pcr_threshold,
+            atm_strike_window=base_cfg.atm_strike_window,
+            oi_diff_breakout_threshold=base_cfg.oi_diff_breakout_threshold,
+            smc_imbalance_ratio=base_cfg.smc_imbalance_ratio,
+            require_oi_diff_breakout=base_cfg.require_oi_diff_breakout,
+            require_near_vwap_band=base_cfg.require_near_vwap_band,
+            vwap_band_pct=base_cfg.vwap_band_pct,
+            target_points=base_cfg.target_points,
+            stop_loss_points=base_cfg.stop_loss_points,
+            lot_size=base_cfg.lot_size if sym == "NIFTY" else SYMBOLS.get(sym, SYMBOLS["NIFTY"]).default_lot_size,
+        )
         payloads = sim.generate_full_session_history(sym, upto_step=upto_step)
         history_points = []
         last_snap = None

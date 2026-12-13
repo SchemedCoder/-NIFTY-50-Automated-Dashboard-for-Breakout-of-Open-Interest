@@ -104,10 +104,10 @@ function renderKpis(snap) {
       cls: "",
     },
     {
-      label: "Regime & India VIX",
-      val: snap.buildup_regime,
-      sub: `VIX: <b>${snap.india_vix ?? "N/A"}</b>`,
-      cls: snap.oi_trap_warning ? "flash-warn" : "",
+      label: "SMC OI Breakout Regime",
+      val: (snap.smc_breakout_type || snap.buildup_regime).replaceAll("_", " "),
+      sub: `Buildup: <b>${snap.buildup_regime}</b> | VIX: <b>${snap.india_vix ?? "N/A"}</b>`,
+      cls: snap.oi_trap_warning ? "flash-warn" : ((snap.smc_breakout_type || "").includes("BREAKOUT") ? "flash-bull" : ((snap.smc_breakout_type || "").includes("BREAKDOWN") ? "flash-bear" : "")),
     },
   ];
 

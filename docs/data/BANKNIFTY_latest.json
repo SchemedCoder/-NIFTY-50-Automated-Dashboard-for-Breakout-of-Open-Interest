@@ -1,7 +1,7 @@
 {
   "symbol": "BANKNIFTY",
-  "timestamp_ist": "2026-12-12T11:55:00+05:30",
-  "date_ist": "2026-12-12",
+  "timestamp_ist": "2026-12-13T11:55:00+05:30",
+  "date_ist": "2026-12-13",
   "time_ist": "11:55",
   "source": "simulator",
   "expiry_date": "17-Dec-2026",
@@ -29,6 +29,7 @@
   "atm_net_chg_oi": 9320986,
   "oi_diff_breakout_threshold": 500000,
   "oi_diff_breakout_status": "BULLISH_DIFF_BREAK",
+  "smc_breakout_type": "CE_SHORT_COVERING_BREAKOUT",
   "pcr_oi": 1.3,
   "pcr_chg_oi": 2.5,
   "max_ce_oi_strike": 52300.0,
@@ -48,14 +49,14 @@
       "name": "Post-11:30 AM Trend Window",
       "passed": true,
       "status_label": "ACTIVE",
-      "detail": "IST 11:55 (Rule window 11:30\u201315:10)"
+      "detail": "IST 11:55 (Rule window 09:30\u201315:15)"
     },
     {
       "rule_number": 2,
       "name": "PCR & Change in OI Bias",
       "passed": true,
       "status_label": "BULLISH",
-      "detail": "PCR 1.30 | \u0394OI PCR 2.50 | Put writers leading (+9,320,986)"
+      "detail": "CE_SHORT_COVERING_BREAKOUT | PCR 1.30 | \u0394OI PCR 2.50 | PE-CE Diff +9,320,986"
     },
     {
       "rule_number": 3,

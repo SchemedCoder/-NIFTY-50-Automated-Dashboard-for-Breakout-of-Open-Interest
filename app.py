@@ -258,10 +258,14 @@ def render_flashing_kpis(snap: MarketSnapshot) -> None:
             "",
         ),
         (
-            "Buildup Regime & VIX",
-            snap.buildup_regime,
-            f"India VIX: <b>{vix_str}</b>",
-            "kpi-flash-warn" if snap.oi_trap_warning else "",
+            "SMC OI Breakout Regime",
+            snap.smc_breakout_type.replace("_", " "),
+            f"Buildup: <b>{snap.buildup_regime}</b> | VIX: <b>{vix_str}</b>",
+            "kpi-flash-warn" if snap.oi_trap_warning else (
+                "kpi-flash-bull" if "BREAKOUT" in snap.smc_breakout_type else (
+                    "kpi-flash-bear" if "BREAKDOWN" in snap.smc_breakout_type else ""
+                )
+            ),
         ),
     ]
 
@@ -494,6 +498,17 @@ def main() -> None:
             "Require OI Diff Breakout for BUY Signal",
             value=p_cfg.require_oi_diff_breakout,
         )
+        smc_ratio = st.slider(
+            "SMC PE/CE Ratio Imbalance",
+            1.1,
+            3.5,
+            float(p_cfg.smc_imbalance_ratio),
+            0.1,
+        )
+        require_vwap_band = st.checkbox(
+            "Require Tight Near-VWAP Pullback Band",
+            value=p_cfg.require_near_vwap_band,
+        )
         lot_size = st.number_input(
             "Lot Size",
             min_value=1,
@@ -512,7 +527,9 @@ def main() -> None:
         target_points=float(target_pts),
         stop_loss_points=float(sl_pts),
         oi_diff_breakout_threshold=int(oi_diff_lakhs * 100_000),
+        smc_imbalance_ratio=float(smc_ratio),
         require_oi_diff_breakout=require_diff_break,
+        require_near_vwap_band=require_vwap_band,
         lot_size=int(lot_size),
     )
 

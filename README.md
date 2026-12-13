@@ -14,10 +14,13 @@ Edit `strategy_params.json` or select a preset in the Streamlit sidebar / GitHub
 
 | Preset Key | Focus | Key Parameters |
 | :--- | :--- | :--- |
-| `sanjay_kathuria_5rule` | **Default 5 Proven Rules** | Post-11:30 AM, PCR ≥ 1.15 / ≤ 0.85, VWAP ±0.25%, Target +35, SL -25 |
-| `oi_diff_breakout_scalp` | **OI Difference Breakout** | Requires `|PE ΔOI - CE ΔOI| ≥ 5.0L` breakout near VWAP, Target +30, SL -25 |
-| `high_conviction_trend` | **High-Conviction Institutional Trend** | PCR ≥ 1.25 / ≤ 0.80 + `±10.0L` OI Diff breakout, Target +40, SL -30 |
-| `morning_open_drive` | **All-Day / Opening Momentum** | 11:30 AM filter OFF (`09:30–15:10 IST`), VWAP ±0.20%, Target +30, SL -25 |
+| `smc_nitin_murarka_oi_breakout` | **SMC Nitin Murarka (Default)** | Two-sided `(PE ΔOI - CE ΔOI)` `±5.0L` breakout + `1.5x` imbalance, CE short-covering / PE unwinding, directional VWAP |
+| `smc_aggressive_3x_ratio` | **SMC AutoTrender Strong Trend** | `>= 3.0x` PE/CE imbalance + `±10.0L` breakout, Target +40, SL -30 |
+| `sanjay_kathuria_5rule` | **5 Proven Rules (Post-11:30)** | Post-11:30 AM filter, PCR ≥ 1.15 / ≤ 0.85, strict VWAP ±0.25% pullback, Target +35, SL -25 |
+
+> **Important Note — GitHub Actions vs. Streamlit:**
+> - **GitHub Actions (`live_oi_tracker.yml`)** updates `docs/data/*.json` and deploys the **live web dashboard on GitHub Pages** (`https://schemedcoder.github.io/-NIFTY-50-Automated-Dashboard-for-Breakout-of-Open-Interest/`). GitHub Actions cannot open a Streamlit browser window.
+> - To launch **Streamlit**, run `streamlit run app.py` locally (or deploy `app.py` on [Streamlit Community Cloud](https://share.streamlit.io)).
 
 ---
 

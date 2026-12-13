@@ -164,14 +164,15 @@ def test_atm_and_max_pain_and_buildup_helpers():
     assert compute_max_pain(strikes) == 24250.0
 
 
-def test_load_strategy_config_presets_and_require_oi_diff_breakout():
-    cfg = load_strategy_config("oi_diff_breakout_scalp")
+def test_load_strategy_config_presets_and_smc_two_sided_oi_breakout():
+    cfg = load_strategy_config("smc_nitin_murarka_oi_breakout")
     assert cfg.require_oi_diff_breakout is True
     assert cfg.oi_diff_breakout_threshold == 500_000
-    assert cfg.target_points == 30.0
+    assert cfg.smc_imbalance_ratio == 1.5
+    assert cfg.require_near_vwap_band is False
 
-    # When net ATM ΔOI is below threshold (+200k < 500k), breakout-gated strategy downgrades BUY CE to WATCH CE
-    ts = IST.localize(datetime(2026, 12, 10, 12, 0))
+    # 1. Inside range (+200k < 500k): SMC breakout strategy stays WAIT
+    ts = IST.localize(datetime(2026, 12, 10, 10, 15))
     small_diff_strikes = [
         OptionStrikeData(
             strike=24250.0,
@@ -196,31 +197,61 @@ def test_load_strategy_config_presets_and_require_oi_diff_breakout():
         cfg=cfg,
     )
     assert snap.oi_diff_breakout_status == "INSIDE_RANGE"
+    assert snap.smc_breakout_type == "RANGE_BOUND"
     assert snap.signal_action == "WAIT"
 
-    # Once PE ΔOI - CE ΔOI breaks +5.0L (+600k >= 500k), BUY CE fires immediately
-    breakout_strikes = [
+    # 2. Upside CE Short-Covering Breakout (PE adding, CE unwinding -> Diff +650k): BUY CE even above tight VWAP band
+    upside_strikes = [
         OptionStrikeData(
             strike=24250.0,
             ce_oi=1_000_000,
-            ce_chg_oi=100_000,
-            pe_oi=1_500_000,
-            pe_chg_oi=700_000,
-            ce_ltp=140.0,
-            pe_ltp=130.0,
+            ce_chg_oi=-150_000,
+            pe_oi=1_600_000,
+            pe_chg_oi=500_000,
+            ce_ltp=150.0,
+            pe_ltp=120.0,
         )
     ]
-    snap_break = evaluate_snapshot(
+    snap_up = evaluate_snapshot(
         symbol="NIFTY",
         timestamp_dt=ts,
         source="test",
         expiry_date="10-Dec-2026",
-        spot_price=24255.0,
+        spot_price=24360.0,  # directional above VWAP
         prev_close=24200.0,
         vwap=24250.0,
         vwap_source="test",
-        strikes=breakout_strikes,
+        strikes=upside_strikes,
         cfg=cfg,
     )
-    assert snap_break.oi_diff_breakout_status == "BULLISH_DIFF_BREAK"
-    assert snap_break.signal_action == "BUY CE"
+    assert snap_up.oi_diff_breakout_status == "BULLISH_DIFF_BREAK"
+    assert snap_up.smc_breakout_type == "CE_SHORT_COVERING_BREAKOUT"
+    assert snap_up.signal_action == "BUY CE"
+
+    # 3. Downside PE Unwinding Breakdown (CE adding, PE unwinding -> Diff -650k): BUY PE
+    downside_strikes = [
+        OptionStrikeData(
+            strike=24250.0,
+            ce_oi=1_600_000,
+            ce_chg_oi=500_000,
+            pe_oi=1_000_000,
+            pe_chg_oi=-150_000,
+            ce_ltp=115.0,
+            pe_ltp=155.0,
+        )
+    ]
+    snap_down = evaluate_snapshot(
+        symbol="NIFTY",
+        timestamp_dt=ts,
+        source="test",
+        expiry_date="10-Dec-2026",
+        spot_price=24180.0,
+        prev_close=24260.0,
+        vwap=24250.0,
+        vwap_source="test",
+        strikes=downside_strikes,
+        cfg=cfg,
+    )
+    assert snap_down.oi_diff_breakout_status == "BEARISH_DIFF_BREAK"
+    assert snap_down.smc_breakout_type == "PE_UNWINDING_BREAKDOWN"
+    assert snap_down.signal_action == "BUY PE"

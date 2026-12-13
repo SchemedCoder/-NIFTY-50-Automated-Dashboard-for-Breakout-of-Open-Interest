@@ -9,13 +9,12 @@ on:
       strategy:
         description: "Strategy preset (from strategy_params.json)"
         required: true
-        default: "sanjay_kathuria_5rule"
+        default: "smc_nitin_murarka_oi_breakout"
         type: choice
         options:
+          - smc_nitin_murarka_oi_breakout
+          - smc_aggressive_3x_ratio
           - sanjay_kathuria_5rule
-          - oi_diff_breakout_scalp
-          - high_conviction_trend
-          - morning_open_drive
       mode:
         description: "Data feed mode"
         required: true
@@ -43,6 +42,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: live-oi-tracker
@@ -77,7 +78,7 @@ jobs:
           if [ "${{ github.event.inputs.seed_demo }}" = "true" ]; then
             python -m src.collector --seed-demo --symbols NIFTY --scenario "${{ github.event.inputs.scenario || 'bullish_crossover' }}"
           else
-            python -m src.collector --symbols NIFTY --strategy "${{ github.event.inputs.strategy || 'sanjay_kathuria_5rule' }}" --mode "${{ github.event.inputs.mode || 'auto' }}" --scenario "${{ github.event.inputs.scenario || 'bullish_crossover' }}"
+            python -m src.collector --symbols NIFTY --strategy "${{ github.event.inputs.strategy || 'smc_nitin_murarka_oi_breakout' }}" --mode "${{ github.event.inputs.mode || 'auto' }}" --scenario "${{ github.event.inputs.scenario || 'bullish_crossover' }}"
           fi
 
       - name: Commit updated live dashboard data
@@ -91,3 +92,29 @@ jobs:
             git commit -m "chore(data): update live OI & strategy snapshot"
             git push
           fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+  deploy-pages:
+    needs: collect-and-publish
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Live Dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Write Dashboard Link to Workflow Summary
+        run: |
+          echo "### NIFTY 50 Live OI Breakout Dashboard Deployed" >> $GITHUB_STEP_SUMMARY
+          echo "Live GitHub Pages Dashboard: ${{ steps.deployment.outputs.page_url }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "> Note: GitHub Actions deploys the static real-time HTML/Chart.js dashboard on GitHub Pages. To launch the local Streamlit app, run \`streamlit run app.py\` on your PC." >> $GITHUB_STEP_SUMMARY

@@ -35,7 +35,7 @@ function renderBanner(snap) {
   else if (snap.signal_action.startsWith("WATCH")) banner.classList.add("watch");
 
   document.getElementById("signalAction").textContent =
-    `${snap.symbol}: ${snap.signal_action} (${snap.signal_strength}/5 Rules)`;
+    `${snap.symbol} AUTOTRENDER: ${snap.autotrender_signal || snap.signal_action} (${snap.signal_action})`;
   document.getElementById("signalMeta").textContent =
     `${snap.date_ist} ${snap.time_ist} IST | Expiry: ${snap.expiry_date} | Feed: ${snap.source}`;
   document.getElementById("signalSummary").textContent = snap.signal_summary;
@@ -298,6 +298,33 @@ function renderStrikeAndVwapCharts(snap, historyPoints) {
   });
 }
 
+function renderAutoTrenderTable(historyPoints, scope) {
+  const tbody = document.getElementById("autotrenderBody");
+  if (!tbody) return;
+  const recent = [...historyPoints].reverse().slice(0, 20);
+  tbody.innerHTML = recent
+    .map((p) => {
+      const ceD = scope === "atm" ? (p.atm_ce_chg_oi ?? 0) : (p.total_ce_chg_oi ?? 0);
+      const peD = scope === "atm" ? (p.atm_pe_chg_oi ?? 0) : (p.total_pe_chg_oi ?? 0);
+      const diffD = scope === "atm" ? (p.atm_net_chg_oi ?? 0) : (p.net_chg_oi ?? 0);
+      const sig = p.autotrender_signal || p.signal_action || "NO TRADE";
+      const sigCls = sig.includes("BUY") ? "badge-pass" : (sig.includes("SELL") ? "badge-fail" : "badge-wait");
+      const diffCls = diffD >= 0 ? "bull-txt" : "bear-txt";
+      return `<tr>
+        <td><b>${p.time_ist}</b></td>
+        <td>${Number(p.spot_price).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
+        <td>${Number(p.vwap).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
+        <td class="${ceD >= 0 ? "bear-txt" : "bull-txt"}">${fmtLakhs(ceD)}</td>
+        <td class="${peD >= 0 ? "bull-txt" : "bear-txt"}">${fmtLakhs(peD)}</td>
+        <td class="${diffCls}"><b>${diffD >= 0 ? "+" : ""}${fmtLakhs(diffD)}</b></td>
+        <td>${Number(p.pcr_chg_oi ?? 1).toFixed(2)}</td>
+        <td>${p.oi_diff_breakout_status || "INSIDE_RANGE"}</td>
+        <td><span class="badge ${sigCls}">${sig}</span></td>
+      </tr>`;
+    })
+    .join("");
+}
+
 function renderTables(snap) {
   document.getElementById("rulesBody").innerHTML = snap.rules
     .map(
@@ -391,6 +418,7 @@ async function loadDashboard() {
     renderKpis(snap);
     renderIntradayCharts(points, scope, snap.oi_diff_breakout_threshold || 500000);
     renderStrikeAndVwapCharts(snap, points);
+    renderAutoTrenderTable(points, scope);
     renderTables(snap);
     loadSimProfiles(symbol);
     window.__lastSnap = snap;
@@ -403,11 +431,13 @@ async function loadDashboard() {
 document.getElementById("symbolSelect").addEventListener("change", () => { countdown = POLL_SECONDS; loadDashboard(); });
 document.getElementById("scopeSelect").addEventListener("change", () => {
   if (window.__lastPoints) {
+    const scope = document.getElementById("scopeSelect").value;
     renderIntradayCharts(
       window.__lastPoints,
-      document.getElementById("scopeSelect").value,
+      scope,
       window.__lastSnap?.oi_diff_breakout_threshold || 500000
     );
+    renderAutoTrenderTable(window.__lastPoints, scope);
   }
 });
 document.getElementById("refreshBtn").addEventListener("click", () => { countdown = POLL_SECONDS; loadDashboard(); });

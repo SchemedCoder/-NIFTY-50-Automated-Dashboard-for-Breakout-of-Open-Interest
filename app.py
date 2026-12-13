@@ -194,7 +194,7 @@ def render_flashing_banner(snap: MarketSnapshot) -> None:
         <div class="{css_cls}">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
                 <div style="font-size:22px; font-weight:800;">
-                    <span class="live-dot"></span>{snap.symbol} SIGNAL: {snap.signal_action}
+                    <span class="live-dot"></span>{snap.symbol} AUTOTRENDER: {snap.autotrender_signal} ({snap.signal_action})
                     <span style="font-size:13px; font-weight:500; margin-left:10px; opacity:0.85;">
                         ({snap.signal_strength}/5 Rules Met • {snap.market_phase})
                     </span>
@@ -539,6 +539,28 @@ def main() -> None:
         render_flashing_banner(snap)
         render_flashing_kpis(snap)
         render_change_in_oi_charts(snap, history_points, use_atm_scope=use_atm_scope)
+
+        st.subheader("🧭 AutoTrender Intraday Interval Sheet (PE vs CE ΔOI Difference Breakout)")
+        if history_points:
+            at_rows = []
+            for p in reversed(history_points[-24:]):
+                ce_d = p.get("atm_ce_chg_oi", 0) if use_atm_scope else p.get("total_ce_chg_oi", 0)
+                pe_d = p.get("atm_pe_chg_oi", 0) if use_atm_scope else p.get("total_pe_chg_oi", 0)
+                diff_d = p.get("atm_net_chg_oi", 0) if use_atm_scope else p.get("net_chg_oi", 0)
+                at_rows.append(
+                    {
+                        "Time (IST)": p.get("time_ist", ""),
+                        "Spot": p.get("spot_price", 0.0),
+                        "VWAP": p.get("vwap", 0.0),
+                        "CE ΔOI": fmt_lakhs(ce_d),
+                        "PE ΔOI": fmt_lakhs(pe_d),
+                        "Diff (PE - CE)": fmt_lakhs(diff_d),
+                        "ΔOI PCR": p.get("pcr_chg_oi", 1.0),
+                        "Breakout": p.get("oi_diff_breakout_status", "INSIDE_RANGE"),
+                        "AutoTrender": p.get("autotrender_signal") or p.get("signal_action", "WAIT"),
+                    }
+                )
+            st.dataframe(pd.DataFrame(at_rows), use_container_width=True, hide_index=True)
 
         c1, c2 = st.columns([1.0, 1.3])
         with c1:

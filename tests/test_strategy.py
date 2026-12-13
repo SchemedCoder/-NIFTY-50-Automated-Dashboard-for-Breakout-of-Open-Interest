@@ -198,6 +198,7 @@ def test_load_strategy_config_presets_and_smc_two_sided_oi_breakout():
     )
     assert snap.oi_diff_breakout_status == "INSIDE_RANGE"
     assert snap.smc_breakout_type == "RANGE_BOUND"
+    assert snap.autotrender_signal == "NO TRADE"
     assert snap.signal_action == "WAIT"
 
     # 2. Upside CE Short-Covering Breakout (PE adding, CE unwinding -> Diff +650k): BUY CE even above tight VWAP band
@@ -226,6 +227,7 @@ def test_load_strategy_config_presets_and_smc_two_sided_oi_breakout():
     )
     assert snap_up.oi_diff_breakout_status == "BULLISH_DIFF_BREAK"
     assert snap_up.smc_breakout_type == "CE_SHORT_COVERING_BREAKOUT"
+    assert snap_up.autotrender_signal == "STRONG BUY"
     assert snap_up.signal_action == "BUY CE"
 
     # 3. Downside PE Unwinding Breakdown (CE adding, PE unwinding -> Diff -650k): BUY PE
@@ -254,4 +256,5 @@ def test_load_strategy_config_presets_and_smc_two_sided_oi_breakout():
     )
     assert snap_down.oi_diff_breakout_status == "BEARISH_DIFF_BREAK"
     assert snap_down.smc_breakout_type == "PE_UNWINDING_BREAKDOWN"
+    assert snap_down.autotrender_signal == "STRONG SELL"
     assert snap_down.signal_action == "BUY PE"

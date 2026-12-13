@@ -97,6 +97,7 @@ class MarketSnapshot:
     oi_diff_breakout_threshold: int
     oi_diff_breakout_status: str  # "BULLISH_DIFF_BREAK", "BEARISH_DIFF_BREAK", "INSIDE_RANGE"
     smc_breakout_type: str  # CE_SHORT_COVERING_BREAKOUT, PE_WRITING_BREAKOUT, PE_UNWINDING_BREAKDOWN, CE_WRITING_BREAKDOWN, RANGE_BOUND
+    autotrender_signal: str  # "STRONG BUY", "BUY", "STRONG SELL", "SELL", "NO TRADE"
     pcr_oi: float
     pcr_chg_oi: float
     max_ce_oi_strike: float
@@ -133,6 +134,7 @@ class MarketSnapshot:
             "oi_diff_breakout_threshold": self.oi_diff_breakout_threshold,
             "oi_diff_breakout_status": self.oi_diff_breakout_status,
             "smc_breakout_type": self.smc_breakout_type,
+            "autotrender_signal": self.autotrender_signal,
             "pcr_oi": round(self.pcr_oi, 3),
             "pcr_chg_oi": round(self.pcr_chg_oi, 3),
             "atm_strike": self.atm_strike,

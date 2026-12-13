@@ -123,6 +123,22 @@ def classify_smc_breakout(
     return "RANGE_BOUND"
 
 
+def compute_autotrender_signal(
+    signal_action: str,
+    pcr_chg_oi: float,
+    oi_trap_warning: Optional[str],
+    time_rule_passed: bool,
+) -> str:
+    """Map breakout state and PE/CE ΔOI ratio to AutoTrender BUY/SELL strength."""
+    if oi_trap_warning is not None or not time_rule_passed:
+        return "NO TRADE"
+    if signal_action == "BUY CE":
+        return "STRONG BUY" if pcr_chg_oi >= 3.0 else "BUY"
+    if signal_action == "BUY PE":
+        return "STRONG SELL" if pcr_chg_oi <= 0.34 else "SELL"
+    return "NO TRADE"
+
+
 def _filter_atm_window(
     strikes: List[OptionStrikeData],
     atm_strike: float,
@@ -354,6 +370,13 @@ def evaluate_snapshot(
         else:
             signal_summary = "WAIT: Option chain sentiment neutral / lacks ΔOI confirmation."
 
+    autotrender_signal = compute_autotrender_signal(
+        signal_action=signal_action,
+        pcr_chg_oi=pcr_chg_oi,
+        oi_trap_warning=oi_trap_warning,
+        time_rule_passed=time_rule_passed,
+    )
+
     if opt_type in ("CE", "PE"):
         trade_setup = TradeSetup(
             action=signal_action,
@@ -403,6 +426,7 @@ def evaluate_snapshot(
         oi_diff_breakout_threshold=diff_thresh,
         oi_diff_breakout_status=oi_diff_breakout_status,
         smc_breakout_type=smc_breakout_type,
+        autotrender_signal=autotrender_signal,
         pcr_oi=round(pcr_oi, 3),
         pcr_chg_oi=round(pcr_chg_oi, 3),
         max_ce_oi_strike=max_ce_oi_strike,

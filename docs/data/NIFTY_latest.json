@@ -69,15 +69,15 @@
       "rule_number": 4,
       "name": "Defined Profit Target (30\u201340 pts)",
       "passed": true,
-      "status_label": "+35 PTS",
-      "detail": "Target +35 pts/lot (\u20b92,625 per lot)"
+      "status_label": "+30 PTS",
+      "detail": "Target +30 pts/lot (\u20b92,250 per lot)"
     },
     {
       "rule_number": 5,
       "name": "Strict Stop Loss (25\u201330 pts)",
       "passed": true,
       "status_label": "-25 PTS",
-      "detail": "Hard SL -25 pts/lot (\u20b91,875 max risk, R:R 1:1.4)"
+      "detail": "Hard SL -25 pts/lot (\u20b91,875 max risk, R:R 1:1.2)"
     }
   ],
   "trade_setup": {
@@ -90,10 +90,10 @@
     "stop_loss_price": 151.7,
     "target_points": 35.0,
     "stop_loss_points": 25.0,
-    "risk_reward_ratio": 1.4,
+    "risk_reward_ratio": 1.2,
     "lot_size": 75,
     "max_risk_inr": 1875.0,
-    "expected_reward_inr": 2625.0
+    "expected_reward_inr": 2250.0
   },
   "strikes": [
     {

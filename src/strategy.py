@@ -126,6 +126,7 @@ def classify_smc_breakout(
 def compute_autotrender_signal(
     signal_action: str,
     pcr_chg_oi: float,
+    smc_breakout_type: str,
     oi_trap_warning: Optional[str],
     time_rule_passed: bool,
 ) -> str:
@@ -133,9 +134,13 @@ def compute_autotrender_signal(
     if oi_trap_warning is not None or not time_rule_passed:
         return "NO TRADE"
     if signal_action == "BUY CE":
-        return "STRONG BUY" if pcr_chg_oi >= 3.0 else "BUY"
+        if pcr_chg_oi >= 3.0 or smc_breakout_type == "CE_SHORT_COVERING_BREAKOUT":
+            return "STRONG BUY"
+        return "BUY"
     if signal_action == "BUY PE":
-        return "STRONG SELL" if pcr_chg_oi <= 0.34 else "SELL"
+        if pcr_chg_oi <= 0.34 or smc_breakout_type == "PE_UNWINDING_BREAKDOWN":
+            return "STRONG SELL"
+        return "SELL"
     return "NO TRADE"
 
 
@@ -373,6 +378,7 @@ def evaluate_snapshot(
     autotrender_signal = compute_autotrender_signal(
         signal_action=signal_action,
         pcr_chg_oi=pcr_chg_oi,
+        smc_breakout_type=smc_breakout_type,
         oi_trap_warning=oi_trap_warning,
         time_rule_passed=time_rule_passed,
     )

@@ -30,7 +30,7 @@
   "oi_diff_breakout_threshold": 500000,
   "oi_diff_breakout_status": "BULLISH_DIFF_BREAK",
   "smc_breakout_type": "CE_SHORT_COVERING_BREAKOUT",
-  "autotrender_signal": "BUY",
+  "autotrender_signal": "STRONG BUY",
   "pcr_oi": 1.3,
   "pcr_chg_oi": 2.5,
   "max_ce_oi_strike": 52300.0,

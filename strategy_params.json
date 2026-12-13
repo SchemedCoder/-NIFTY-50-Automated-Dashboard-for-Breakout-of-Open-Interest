@@ -1,5 +1,5 @@
 {
-  "repo_name": "NIFTY-50",
+  "repo_name": "NIFTY-50-Automated-Dashboard-for-Breakout-of-Open-Interest",
   "default_symbol": "NIFTY",
   "tracked_symbols": ["NIFTY"],
   "active_strategy": "sanjay_kathuria_5rule",

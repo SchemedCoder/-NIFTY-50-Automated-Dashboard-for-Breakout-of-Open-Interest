@@ -1,6 +1,6 @@
 param(
     [string]$GitHubUser = "SchemedCoder",
-    [string]$RepoName = "NIFTY-50",
+    [string]$RepoName = "NIFTY-50-Automated-Dashboard-for-Breakout-of-Open-Interest",
     [switch]$Private
 )
 

@@ -1,4 +1,4 @@
-# NIFTY-50 — Real-Time Change in OI & Strategy Dashboard
+# NIFTY-50-Automated-Dashboard-for-Breakout-of-Open-Interest
 
 An automated **NIFTY 50 Intraday Options Trading Dashboard & GitHub Actions Workflow** built for **NSE India** and **SAS Online (`alpha.sasonline.in` / Stocko)**.
 
@@ -57,12 +57,12 @@ python -m src.collector --symbols NIFTY BANKNIFTY --mode auto --loop --interval 
 
 ---
 
-## 2. One-Command GitHub Push (`NIFTY-50`) & Workflow Setup
+## 2. One-Command GitHub Push (`NIFTY-50-Automated-Dashboard-for-Breakout-of-Open-Interest`) & Workflow Setup
 
-1. Create an empty repository named **`NIFTY-50`** under your GitHub account (or export a `GITHUB_TOKEN` with `repo` scope so the script creates it automatically).
+1. Create an empty repository named **`NIFTY-50-Automated-Dashboard-for-Breakout-of-Open-Interest`** under your GitHub account (or export a `GITHUB_TOKEN` with `repo` scope so the script creates it automatically).
 2. Run from the repo root:
    ```powershell
-   .\scripts\push_to_github.ps1 -GitHubUser SchemedCoder -RepoName NIFTY-50
+   .\scripts\push_to_github.ps1 -GitHubUser SchemedCoder -RepoName NIFTY-50-Automated-Dashboard-for-Breakout-of-Open-Interest
    ```
 3. **Enable GitHub Pages**:
    - Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.

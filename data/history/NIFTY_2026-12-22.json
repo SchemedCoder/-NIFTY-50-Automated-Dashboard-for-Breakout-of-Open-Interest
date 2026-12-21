@@ -1,0 +1,28 @@
+[
+  {
+    "timestamp_ist": "2026-12-22T11:50:00+05:30",
+    "time_ist": "11:50",
+    "spot_price": 24249.5,
+    "vwap": 24241.0,
+    "total_ce_oi": 45203000,
+    "total_pe_oi": 57969182,
+    "total_ce_chg_oi": 42000,
+    "total_pe_chg_oi": 9531182,
+    "atm_ce_chg_oi": -6000,
+    "atm_pe_chg_oi": 8598786,
+    "net_chg_oi": 9489182,
+    "atm_net_chg_oi": 8604786,
+    "oi_diff_breakout_threshold": 500000,
+    "oi_diff_breakout_status": "BULLISH_DIFF_BREAK",
+    "smc_breakout_type": "CE_SHORT_COVERING_BREAKOUT",
+    "autotrender_signal": "STRONG BUY",
+    "pcr_oi": 1.282,
+    "pcr_chg_oi": 2.5,
+    "atm_strike": 24250.0,
+    "atm_ce_ltp": 157.0,
+    "atm_pe_ltp": 145.5,
+    "signal_action": "BUY CE",
+    "signal_strength": 5,
+    "buildup_regime": "Long Buildup"
+  }
+]

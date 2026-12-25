@@ -9,7 +9,7 @@
       "symbol": "NIFTY",
       "last_updated_ist": "2026-12-25T11:50:00+05:30",
       "time_ist": "11:50",
-      "source": "simulator_fallback (JSONDecodeError)",
+      "source": "simulator_fallback (HTTPError)",
       "signal_action": "BUY CE",
       "spot_price": 24249.5,
       "pcr_oi": 1.282,

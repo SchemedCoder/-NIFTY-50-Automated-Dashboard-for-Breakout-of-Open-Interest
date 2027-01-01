@@ -1,7 +1,7 @@
 {
   "symbol": "NIFTY",
-  "timestamp_ist": "2027-01-01T11:50:00+05:30",
-  "date_ist": "2027-01-01",
+  "timestamp_ist": "2027-01-02T11:50:00+05:30",
+  "date_ist": "2027-01-02",
   "time_ist": "11:50",
   "source": "simulator_fallback (HTTPError)",
   "expiry_date": "07-Jan-2027",
